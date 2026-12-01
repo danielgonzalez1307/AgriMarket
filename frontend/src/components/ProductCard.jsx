@@ -1,10 +1,21 @@
+
+import { Link } from 'react-router-dom'
+
 function ProductCard({ producto, agregarAlCarrito }) {
     return (
         <article className="product-card">
-        <img src={producto.imagen} alt={producto.nombre} />
+        <Link to={`/producto/${producto.id}`}>
+            <img src={producto.imagen} alt={producto.nombre} />
+        </Link>
 
         <div className="product-info">
+            <Link
+            to={`/producto/${producto.id}`}
+            className="product-title-link"
+            >
             <h3>{producto.nombre}</h3>
+            </Link>
+
             <p>♟ {producto.finca}</p>
             <p>⌖ {producto.ubicacion}</p>
 
