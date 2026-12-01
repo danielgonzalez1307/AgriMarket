@@ -35,7 +35,10 @@ button {
 }
 
 .logo-icon {
-  font-size: 30px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  border-radius: 50%;
 }
 
 .header nav {
@@ -78,7 +81,7 @@ button {
   height: 220px;
   background:
     linear-gradient(#ffffff55, #ffffff55),
-    url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1400')
+    url('./assets/principal.jpg')
     center 55% / cover;
   text-align: center;
   padding: 20px;
@@ -273,4 +276,16 @@ button {
   .hero h1 {
     font-size: 22px;
   }
+}
+
+.category img {
+  width: 110px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.category {
+  color: #222;
 }

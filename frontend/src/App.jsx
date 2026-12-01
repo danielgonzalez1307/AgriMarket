@@ -1,13 +1,19 @@
 
 import { useState } from 'react'
 import './App.css'
+import frutasImg from './assets/Categorias/frutas.jpg'
+import verdurasImg from './assets/Categorias/verduras.jpg'
+import lacteosImg from './assets/Categorias/Lacteos.jpg'
+import granosImg from './assets/Categorias/Granos.jpg'
+import hierbasImg from './assets/Categorias/Hierbas.jpg'
+import logoImg from './assets/Categorias/logo.jpg'
 
 const categorias = [
-  { nombre: 'Frutas', emoji: '🍓' },
-  { nombre: 'Verduras', emoji: '🥬' },
-  { nombre: 'Lácteos', emoji: '🥛' },
-  { nombre: 'Granos', emoji: '🌾' },
-  { nombre: 'Hierbas', emoji: '🌿' },
+  { nombre: 'Frutas', imagen: frutasImg },
+  { nombre: 'Verduras', imagen: verdurasImg },
+  { nombre: 'Lácteos', imagen: lacteosImg },
+  { nombre: 'Granos', imagen: granosImg },
+  { nombre: 'Hierbas', imagen: hierbasImg },
 ]
 
 const productos = [
@@ -74,7 +80,7 @@ function App() {
     <div className="app">
       <header className="header">
         <div className="logo">
-          <span className="logo-icon">🌱</span>
+          <img src={logoImg} alt="Logo AgriMarket" className="logo-icon" />
           <span>AgriMarket</span>
         </div>
 
@@ -125,7 +131,7 @@ function App() {
                 )
               }
             >
-              <span>{categoria.emoji}</span>
+              <img src={categoria.imagen} alt={categoria.nombre} />
               <strong>{categoria.nombre}</strong>
             </button>
           ))}
@@ -169,7 +175,11 @@ function App() {
         </section>
 
         <section className="producer-banner" id="productor">
-          <span>🌱</span>
+          <img
+              src={logoImg}
+              alt="Logo AgriMarket"
+              className="logo-icon"
+            />
           <strong>
             ¿Eres productor? Publica tus productos sin intermediarios.
           </strong>
