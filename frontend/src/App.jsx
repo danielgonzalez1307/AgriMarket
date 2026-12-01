@@ -1,4 +1,10 @@
-
+import { Routes, Route } from 'react-router-dom'
+import Products from './pages/Products'
+import ProducerBanner from './components/ProducerBanner'
+import Hero from './components/Hero'
+import ProductCard from './components/ProductCard'
+import Header from './components/Header'
+import Categories from './components/Categories'
 import { useState } from 'react'
 import './App.css'
 import frutasImg from './assets/Categorias/frutas.jpg'
@@ -6,7 +12,6 @@ import verdurasImg from './assets/Categorias/verduras.jpg'
 import lacteosImg from './assets/Categorias/Lacteos.jpg'
 import granosImg from './assets/Categorias/Granos.jpg'
 import hierbasImg from './assets/Categorias/Hierbas.jpg'
-import logoImg from './assets/Categorias/logo.jpg'
 
 const categorias = [
   { nombre: 'Frutas', imagen: frutasImg },
@@ -59,7 +64,7 @@ const productos = [
   },
 ]
 
-function App() {
+function Home() {
   const [busqueda, setBusqueda] = useState('')
   const [categoriaActiva, setCategoriaActiva] = useState('Todas')
   const [carrito, setCarrito] = useState(0)
@@ -78,92 +83,30 @@ function App() {
 
   return (
     <div className="app">
-      <header className="header">
-        <div className="logo">
-          <img src={logoImg} alt="Logo AgriMarket" className="logo-icon" />
-          <span>AgriMarket</span>
-        </div>
-
-        <nav>
-          <a href="#inicio">Inicio</a>
-          <a href="#productos">Productos</a>
-          <a href="#productor">Soy productor</a>
-        </nav>
-
-        <div className="header-actions">
-          <span className="user-icon">♟</span>
-          <button className="login-button">Ingresar</button>
-          <button className="cart-button">
-            🛒 {carrito}
-          </button>
-        </div>
-      </header>
+      <Header carrito={carrito} />
 
       <main>
-        <section className="hero" id="inicio">
-          <h1>Productos frescos directo del productor</h1>
-          <h2>Apoya el campo, consume local</h2>
+        <Hero
+          busqueda={busqueda}
+          setBusqueda={setBusqueda}
+        />
 
-          <div className="search">
-            <span>⌕</span>
-            <input
-              type="text"
-              placeholder="¿Qué producto buscas?"
-              value={busqueda}
-              onChange={(e) => setBusqueda(e.target.value)}
-            />
-            <button>Buscar</button>
-          </div>
-        </section>
-
-        <section className="categories">
-          {categorias.map((categoria) => (
-            <button
-              key={categoria.nombre}
-              className={`category ${
-                categoriaActiva === categoria.nombre ? 'active' : ''
-              }`}
-              onClick={() =>
-                setCategoriaActiva(
-                  categoriaActiva === categoria.nombre
-                    ? 'Todas'
-                    : categoria.nombre
-                )
-              }
-            >
-              <img src={categoria.imagen} alt={categoria.nombre} />
-              <strong>{categoria.nombre}</strong>
-            </button>
-          ))}
-        </section>
+        <Categories
+          categorias={categorias}
+          categoriaActiva={categoriaActiva}
+          setCategoriaActiva={setCategoriaActiva}
+        />
 
         <section className="featured" id="productos">
           <h2>Productos destacados</h2>
 
           <div className="products-grid">
             {productosFiltrados.map((producto) => (
-              <article className="product-card" key={producto.id}>
-                <img src={producto.imagen} alt={producto.nombre} />
-
-                <div className="product-info">
-                  <h3>{producto.nombre}</h3>
-                  <p>♟ {producto.finca}</p>
-                  <p>⌖ {producto.ubicacion}</p>
-
-                  <div className="product-footer">
-                    <strong>
-                      $ {producto.precio} / {producto.unidad}
-                    </strong>
-
-                    <button
-                      onClick={() => setCarrito(carrito + 1)}
-                      aria-label={`Agregar ${producto.nombre} al carrito`}
-                    >
-                      🛒
-                    </button>
-                  </div>
-                </div>
-              </article>
+              <ProductCard
+                key={producto.id}
+                producto={producto}
+                agregarAlCarrito={() => setCarrito(carrito + 1)}
+              />
             ))}
           </div>
 
@@ -174,19 +117,21 @@ function App() {
           )}
         </section>
 
-        <section className="producer-banner" id="productor">
-          <img
-              src={logoImg}
-              alt="Logo AgriMarket"
-              className="logo-icon"
-            />
-          <strong>
-            ¿Eres productor? Publica tus productos sin intermediarios.
-          </strong>
-          <button>Registrarme como productor →</button>
-        </section>
+        <ProducerBanner />
       </main>
     </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route
+        path="/productos"
+        element={<Products productos={productos} />}
+      />
+    </Routes>
   )
 }
 
