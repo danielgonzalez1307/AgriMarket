@@ -1,11 +1,12 @@
 
 import { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import Header from '../components/Header'
 import ProductCard from '../components/ProductCard'
 
 function ProductDetail({ productos }) {
     const { id } = useParams()
+    const navigate = useNavigate()
 
     const producto = productos.find(
         p => p.id === Number(id)
@@ -108,8 +109,13 @@ function ProductDetail({ productos }) {
                 </button>
                 </div>
 
-                <button className="request-button">
-                Solicitar compra
+                <button
+                    className="request-button"
+                    onClick={() => navigate(`/solicitud/${producto.id}`, {
+                        state: { cantidad }
+                    })}
+                >
+                    Solicitar compra
                 </button>
             </div>
                     </div>

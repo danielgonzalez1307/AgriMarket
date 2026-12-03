@@ -740,3 +740,234 @@ button {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* =================================
+   SOLICITUD DE COMPRA
+================================= */
+
+.request-page {
+  min-height: calc(100vh - 65px);
+  background: #f0f8f4;
+  padding: 18px 3% 40px;
+}
+
+.request-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+  gap: 25px;
+  max-width: 1250px;
+  margin: 15px auto;
+  align-items: start;
+}
+
+.request-form-card,
+.request-summary {
+  background: white;
+  padding: 25px;
+  border-radius: 5px;
+}
+
+.request-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.request-logo {
+  font-size: 25px;
+}
+
+.request-heading h1 {
+  font-size: 23px;
+  margin-bottom: 8px;
+  color: #171717;
+}
+
+.request-heading p {
+  color: #666;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+
+.form-field label span {
+  font-weight: normal;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #888;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  background: white;
+  color: #333;
+}
+
+.form-field input {
+  min-height: 43px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid #b5e7c0;
+  border-color: #075b42;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.request-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.send-request-button,
+.cancel-request-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.send-request-button {
+  border: none;
+  background: #075b42;
+  color: white;
+}
+
+.send-request-button:hover {
+  background: #064832;
+}
+
+.cancel-request-button {
+  border: 1px solid #075b42;
+  color: #075b42;
+  background: white;
+}
+
+.request-summary h2 {
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+.summary-product {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.summary-product img {
+  width: 130px;
+  height: 115px;
+  object-fit: cover;
+}
+
+.summary-product h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.summary-product p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 7px;
+}
+
+.summary-line,
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.summary-line strong {
+  text-align: right;
+}
+
+.summary-total {
+  background: #dcffc0;
+  color: #075b42;
+  padding: 10px;
+  font-size: 15px;
+}
+
+.request-success {
+  max-width: 650px;
+  margin: 70px auto;
+  padding: 35px;
+  background: white;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.request-success h1 {
+  color: #075b42;
+  margin-bottom: 15px;
+}
+
+.request-success p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.request-success a {
+  color: #075b42;
+}
+
+@media (max-width: 750px) {
+  .request-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 450px) {
+  .request-form-card,
+  .request-summary {
+    padding: 17px;
+  }
+
+  .summary-product img {
+    width: 100px;
+    height: 95px;
+  }
+
+  .request-actions {
+    flex-wrap: wrap;
+  }
+}
