@@ -1920,3 +1920,19 @@ button {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* Aviso de "ingresa" en la solicitud de compra */
+
+.request-login-hint {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  background: #eff8f4;
+  border-left: 3px solid #08734f;
+  font-size: 13px;
+  color: #333;
+}
+
+.request-login-hint a {
+  color: #08734f;
+  font-weight: 600;
+}

@@ -1,20 +1,23 @@
 import { useState } from 'react'
 import { useParams, useLocation, Link } from 'react-router-dom'
 import Header from '../components/Header'
+import { useAuth } from '../context/authContext'
 
 function RequestPurchase({ productos, onCrearSolicitud }) {
     const { id } = useParams()
     const location = useLocation()
+    const { usuario } = useAuth()
 
     const producto = productos.find(p => p.id === Number(id))
     const cantidadInicial = location.state?.cantidad || 1
 
+    // Si hay sesión iniciada, el formulario arranca con los datos de la cuenta
     const [formulario, setFormulario] = useState({
-        nombre: '',
-        telefono: '',
-        correo: '',
+        nombre: usuario?.nombre || '',
+        telefono: usuario?.telefono || '',
+        correo: usuario?.correo || '',
         cantidad: cantidadInicial,
-        direccion: '',
+        direccion: usuario?.direccion || '',
         mensaje: ''
     })
 
@@ -57,6 +60,7 @@ function RequestPurchase({ productos, onCrearSolicitud }) {
             productoId: producto.id,
             productoNombre: producto.nombre,
             finca: producto.finca,
+            consumidorId: usuario?.id ?? null,
             nombre: formulario.nombre,
             telefono: formulario.telefono,
             correo: formulario.correo,
@@ -109,6 +113,13 @@ function RequestPurchase({ productos, onCrearSolicitud }) {
                     </p>
                 </div>
                 </div>
+
+                {!usuario && (
+                <p className="request-login-hint">
+                    ¿Ya tienes cuenta? <Link to="/login">Ingresa</Link> y
+                    tus datos se llenan solos.
+                </p>
+                )}
 
                 <form onSubmit={enviarSolicitud}>
                 <div className="form-field">
