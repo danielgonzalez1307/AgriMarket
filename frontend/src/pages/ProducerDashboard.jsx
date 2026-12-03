@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import logoImg from '../assets/Categorias/logo.jpg'
+import PublishProductForm from '../components/PublishProductForm'
 
-function ProducerDashboard({ productos, solicitudes, onCambiarEstado }) {
+function ProducerDashboard({
+    productos,
+    solicitudes,
+    onCambiarEstado,
+    onPublicarProducto
+    }) {
     const [seccionActiva, setSeccionActiva] = useState('productos')
 
     const misProductos = productos.filter(
@@ -12,6 +18,11 @@ function ProducerDashboard({ productos, solicitudes, onCambiarEstado }) {
     const misSolicitudes = solicitudes.filter(
         solicitud => solicitud.finca === 'Finca La Esperanza'
     )
+
+    const publicar = (nuevoProducto) => {
+        onPublicarProducto(nuevoProducto)
+        setSeccionActiva('productos')
+    }
 
     return (
         <div className="producer-dashboard">
@@ -50,13 +61,16 @@ function ProducerDashboard({ productos, solicitudes, onCambiarEstado }) {
                 ♟ Solicitudes recibidas
             </button>
 
-            <button className="sidebar-option">
+            <button
+                className={`sidebar-option ${seccionActiva === 'publicar' ? 'active' : ''}`}
+                onClick={() => setSeccionActiva('publicar')}
+            >
                 ◈ Publicar producto
             </button>
             </aside>
 
             <main className="producer-main">
-            {seccionActiva === 'productos' ? (
+            {seccionActiva === 'productos' && (
                 <>
                 <h2>
                     <img src={logoImg} alt="" />
@@ -95,7 +109,9 @@ function ProducerDashboard({ productos, solicitudes, onCambiarEstado }) {
                     )}
                 </div>
                 </>
-            ) : (
+            )}
+
+            {seccionActiva === 'solicitudes' && (
                 <>
                 <h2>Solicitudes de compra recientes</h2>
 
@@ -188,6 +204,10 @@ function ProducerDashboard({ productos, solicitudes, onCambiarEstado }) {
                     </p>
                 )}
                 </>
+            )}
+
+            {seccionActiva === 'publicar' && (
+                <PublishProductForm onPublicar={publicar} />
             )}
             </main>
         </div>

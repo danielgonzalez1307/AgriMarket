@@ -13,10 +13,10 @@ import ProductCard from './components/ProductCard'
 import Header from './components/Header'
 import Categories from './components/Categories'
 
-import { productos } from './data/productos'
-import { categorias } from './data/categorias'
+import { productos as productosBase } from './data/Productos'
+import { categorias } from './data/Categorias'
 
-function Home() {
+function Home({ productos }) {
   const [busqueda, setBusqueda] = useState('')
   const [categoriaActiva, setCategoriaActiva] = useState('Todas')
   const [carrito, setCarrito] = useState(0)
@@ -74,15 +74,31 @@ function Home() {
     </div>
   )
 }
+
 function App() {
   const [solicitudes, setSolicitudes] = useState(() => {
     const guardadas = localStorage.getItem('solicitudes')
     return guardadas ? JSON.parse(guardadas) : []
   })
 
+  const [productosPublicados, setProductosPublicados] = useState(() => {
+    const guardados = localStorage.getItem('productosPublicados')
+    return guardados ? JSON.parse(guardados) : []
+  })
+
   useEffect(() => {
     localStorage.setItem('solicitudes', JSON.stringify(solicitudes))
   }, [solicitudes])
+
+  useEffect(() => {
+    localStorage.setItem(
+      'productosPublicados',
+      JSON.stringify(productosPublicados)
+    )
+  }, [productosPublicados])
+
+  // Productos de ejemplo + los que publica el productor
+  const productos = [...productosBase, ...productosPublicados]
 
   const crearSolicitud = (nuevaSolicitud) => {
     setSolicitudes(actuales => [...actuales, nuevaSolicitud])
@@ -98,9 +114,13 @@ function App() {
     )
   }
 
+  const publicarProducto = (nuevoProducto) => {
+    setProductosPublicados(actuales => [...actuales, nuevoProducto])
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="/" element={<Home productos={productos} />} />
       <Route path="/productos" element={<Products productos={productos} />} />
       <Route
         path="/producto/:id"
@@ -122,6 +142,7 @@ function App() {
             productos={productos}
             solicitudes={solicitudes}
             onCambiarEstado={cambiarEstadoSolicitud}
+            onPublicarProducto={publicarProducto}
           />
         }
       />

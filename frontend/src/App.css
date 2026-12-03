@@ -1433,3 +1433,121 @@ button {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* PUBLICAR PRODUCTO */
+
+.publish-form {
+  max-width: 880px;
+}
+
+.producer-main .publish-form h2 {
+  margin-bottom: 16px;
+}
+
+.publish-field {
+  margin-bottom: 14px;
+}
+
+.publish-field label,
+.publish-label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.publish-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 12px;
+  background: white;
+  border: 1px solid #9aa9a0;
+  border-radius: 4px;
+}
+
+.publish-input:focus-within {
+  border-color: #08734f;
+  box-shadow: 0 0 0 2px rgba(8, 115, 79, 0.15);
+}
+
+.publish-icon {
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+
+.publish-input input,
+.publish-input select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: #171717;
+}
+
+.publish-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  background: white;
+  border: 1px dashed #9aa9a0;
+  border-radius: 4px;
+}
+
+.publish-photo img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.publish-photo-empty {
+  font-size: 13px;
+  color: #6b7a72;
+}
+
+.publish-photo-button {
+  padding: 7px 14px;
+  background: #eff8f4;
+  color: #075b42;
+  border: 1px solid #075b42;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.publish-photo-button:hover {
+  background: #dcebe3;
+}
+
+.publish-error {
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #a12a2a;
+}
+
+.publish-submit {
+  padding: 12px 46px;
+  background: #08734f;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publish-submit:hover {
+  background: #075b42;
+}
