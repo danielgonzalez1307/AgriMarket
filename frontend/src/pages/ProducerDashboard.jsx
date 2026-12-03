@@ -1,27 +1,53 @@
-import { Link } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import logoImg from '../assets/Categorias/logo.jpg'
 import PublishProductForm from '../components/PublishProductForm'
+import { useAuth } from '../context/authContext'
 
-function ProducerDashboard({
+// Compara nombres de finca sin importar mayúsculas ni espacios sobrantes
+function mismaFinca(a, b) {
+    return (a || '').trim().toLowerCase() === (b || '').trim().toLowerCase()
+    }
+
+    function ProducerDashboard({
     productos,
     solicitudes,
     onCambiarEstado,
     onPublicarProducto
     }) {
+    const { usuario, cerrarSesion } = useAuth()
+    const navigate = useNavigate()
     const [seccionActiva, setSeccionActiva] = useState('productos')
 
+    // Solo entra un productor con la sesión iniciada
+    if (!usuario) {
+        return <Navigate to="/login" replace />
+    }
+
+    if (usuario.rol !== 'productor') {
+        return <Navigate to="/" replace />
+    }
+
     const misProductos = productos.filter(
-        producto => producto.finca === 'Finca La Esperanza'
+        producto => mismaFinca(producto.finca, usuario.finca)
     )
 
     const misSolicitudes = solicitudes.filter(
-        solicitud => solicitud.finca === 'Finca La Esperanza'
+        solicitud => mismaFinca(solicitud.finca, usuario.finca)
     )
 
     const publicar = (nuevoProducto) => {
-        onPublicarProducto(nuevoProducto)
+        onPublicarProducto({
+        ...nuevoProducto,
+        finca: usuario.finca,
+        ubicacion: usuario.ubicacion
+        })
         setSeccionActiva('productos')
+    }
+
+    const salir = () => {
+        cerrarSesion()
+        navigate('/')
     }
 
     return (
@@ -39,9 +65,9 @@ function ProducerDashboard({
             </nav>
 
             <div className="producer-user">
-            <button>Cerrar sesión</button>
+            <button onClick={salir}>Cerrar sesión</button>
             <span>♟</span>
-            <strong>Daniel</strong>
+            <strong>{usuario.nombre}</strong>
             </div>
         </header>
 
@@ -105,7 +131,10 @@ function ProducerDashboard({
                     ))}
 
                     {misProductos.length === 0 && (
-                    <p>No tienes productos publicados todavía.</p>
+                    <p className="empty-message">
+                        Todavía no tienes productos publicados. Usa «Publicar
+                        producto» para agregar el primero.
+                    </p>
                     )}
                 </div>
                 </>
