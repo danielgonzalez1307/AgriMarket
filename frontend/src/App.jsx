@@ -182,6 +182,12 @@ function Home() {
 }
 
 function App() {
+  const [solicitudes, setSolicitudes] = useState([])
+
+  const crearSolicitud = (nuevaSolicitud) => {
+    setSolicitudes(actuales => [...actuales, nuevaSolicitud])
+  }
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
@@ -192,11 +198,21 @@ function App() {
       />
       <Route
         path="/solicitud/:id"
-        element={<RequestPurchase productos={productos} />}
+        element={
+          <RequestPurchase
+            productos={productos}
+            onCrearSolicitud={crearSolicitud}
+          />
+        }
       />
       <Route
         path="/productor"
-        element={<ProducerDashboard productos={productos} />}
+        element={
+          <ProducerDashboard
+            productos={productos}
+            solicitudes={solicitudes}
+          />
+        }
       />
     </Routes>
   )

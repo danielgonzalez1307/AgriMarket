@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useParams, useLocation, Link } from 'react-router-dom'
 import Header from '../components/Header'
 
-function RequestPurchase({ productos }) {
+function RequestPurchase({ productos, onCrearSolicitud }) {
     const { id } = useParams()
     const location = useLocation()
 
@@ -46,6 +46,29 @@ function RequestPurchase({ productos }) {
 
     const enviarSolicitud = (e) => {
         e.preventDefault()
+
+        if (Number(formulario.cantidad) > producto.disponibilidad) {
+            alert('La cantidad supera la disponibilidad del producto.')
+            return
+        }
+
+        const nuevaSolicitud = {
+            id: Date.now(),
+            productoId: producto.id,
+            productoNombre: producto.nombre,
+            finca: producto.finca,
+            nombre: formulario.nombre,
+            telefono: formulario.telefono,
+            correo: formulario.correo,
+            cantidad: Number(formulario.cantidad),
+            unidad: producto.unidad,
+            direccion: formulario.direccion,
+            mensaje: formulario.mensaje,
+            total: precio * Number(formulario.cantidad),
+            estado: 'Pendiente'
+        }
+
+        onCrearSolicitud(nuevaSolicitud)
         setEnviada(true)
     }
 
@@ -139,7 +162,18 @@ function RequestPurchase({ productos }) {
                         min="1"
                         max={producto.disponibilidad}
                         value={formulario.cantidad}
-                        onChange={actualizarCampo}
+                        onChange={e => {
+                            const valor = e.target.value
+                            if (valor === '') {
+                                actualizarCampo(e)
+                                return
+                            }
+
+                            const numero = Number(valor)
+                            if (numero >= 1 && numero <= producto.disponibilidad) {
+                                actualizarCampo(e)
+                            }
+                        }}
                         required
                     />
                     </div>

@@ -1220,3 +1220,44 @@ button {
     margin: 0;
   }
 }
+
+
+/* SOLICITUDES DEL PRODUCTOR */
+
+.producer-request-card {
+  background: white;
+  border: 1px solid #dce7e0;
+  border-radius: 7px;
+  padding: 20px;
+  margin-bottom: 18px;
+  max-width: 850px;
+}
+
+.producer-request-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.producer-request-header h3 {
+  color: #075b42;
+  font-size: 18px;
+}
+
+.request-status {
+  background: #fff2cc;
+  color: #8a6200;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.producer-request-card p {
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+}

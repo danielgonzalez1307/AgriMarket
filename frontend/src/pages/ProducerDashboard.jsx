@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import logoImg from '../assets/Categorias/logo.jpg'
 
-function ProducerDashboard({ productos }) {
+function ProducerDashboard({ productos, solicitudes }) {
+    const [seccionActiva, setSeccionActiva] = useState('productos')
     const misProductos = productos.filter(
         producto => producto.finca === 'Finca La Esperanza'
     )
@@ -29,11 +31,17 @@ function ProducerDashboard({ productos }) {
 
         <div className="producer-content">
             <aside className="producer-sidebar">
-            <button className="sidebar-option active">
+            <button
+                className={`sidebar-option ${seccionActiva === 'productos' ? 'active' : ''}`}
+                onClick={() => setSeccionActiva('productos')}
+            >
                 ▣ Mis productos
             </button>
 
-            <button className="sidebar-option">
+            <button
+                className={`sidebar-option ${seccionActiva === 'solicitudes' ? 'active' : ''}`}
+                onClick={() => setSeccionActiva('solicitudes')}
+            >
                 ♟ Solicitudes recibidas
             </button>
 
@@ -42,7 +50,10 @@ function ProducerDashboard({ productos }) {
             </button>
             </aside>
 
-            <main className="producer-main">
+            
+        <main className="producer-main">
+        {seccionActiva === 'productos' ? (
+            <>
             <h2>
                 <img src={logoImg} alt="" />
                 Mis productos
@@ -79,7 +90,51 @@ function ProducerDashboard({ productos }) {
                 <p>No tienes productos publicados todavía.</p>
                 )}
             </div>
-            </main>
+            </>
+        ) : (
+            <>
+            <h2>Solicitudes recibidas</h2>
+
+            {solicitudes
+                .filter(solicitud => solicitud.finca === 'Finca La Esperanza')
+                .map(solicitud => (
+                <article className="producer-request-card" key={solicitud.id}>
+                    <div className="producer-request-header">
+                    <h3>{solicitud.productoNombre}</h3>
+                    <span className="request-status">
+                        {solicitud.estado}
+                    </span>
+                    </div>
+
+                    <p><strong>Comprador:</strong> {solicitud.nombre}</p>
+                    <p><strong>Teléfono:</strong> {solicitud.telefono}</p>
+                    <p><strong>Correo:</strong> {solicitud.correo}</p>
+                    <p>
+                    <strong>Cantidad:</strong> {solicitud.cantidad} {solicitud.unidad}
+                    </p>
+                    <p><strong>Dirección:</strong> {solicitud.direccion}</p>
+                    <p>
+                    <strong>Total estimado:</strong> $
+                    {solicitud.total.toLocaleString('es-CO')}
+                    </p>
+
+                    {solicitud.mensaje && (
+                    <p><strong>Mensaje:</strong> {solicitud.mensaje}</p>
+                    )}
+                </article>
+                ))}
+
+            {solicitudes.filter(
+                solicitud => solicitud.finca === 'Finca La Esperanza'
+            ).length === 0 && (
+                <p className="empty-message">
+                Todavía no has recibido solicitudes.
+                </p>
+            )}
+            </>
+        )}
+        </main>
+
         </div>
         </div>
     )
