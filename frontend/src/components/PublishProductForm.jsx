@@ -1,12 +1,11 @@
 import { useState } from 'react'
 import { categorias } from '../data/Categorias'
 
-// 12000 -> "12.000" (así guardamos los precios en el proyecto)
+
 function formatearPrecio(numero) {
     return String(numero).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
     }
 
-    // Reduce la foto para que no ocupe tanto espacio en el navegador
     function redimensionarImagen(archivo, anchoMaximo = 700) {
     return new Promise((resolve, reject) => {
         const lector = new FileReader()

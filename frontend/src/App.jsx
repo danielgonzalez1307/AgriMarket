@@ -6,6 +6,8 @@ import Products from './pages/Products'
 import ProductDetail from './pages/ProductDetail'
 import ProducerDashboard from './pages/ProducerDashboard'
 import RequestPurchase from './pages/RequestPurchase'
+import RegisterProducer from './pages/RegisterProducer'
+import Login from './pages/Login'
 
 import ProducerBanner from './components/ProducerBanner'
 import Hero from './components/Hero'
@@ -146,6 +148,8 @@ function App() {
           />
         }
       />
+      <Route path="/registro-productor" element={<RegisterProducer />} />
+      <Route path="/login" element={<Login />} />
     </Routes>
   )
 }
