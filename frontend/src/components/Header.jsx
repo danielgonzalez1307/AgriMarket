@@ -16,7 +16,7 @@ function Header({ carrito }) {
         <nav>
             <a href="#inicio">Inicio</a>
             <Link to="/productos">Productos</Link>
-            <a href="#productor">Soy productor</a>
+            <Link to="/productor">Soy productor</Link>
         </nav>
 
         <div className="header-actions">

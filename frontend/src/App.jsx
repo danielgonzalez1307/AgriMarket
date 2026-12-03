@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import Products from './pages/Products'
 import ProductDetail from './pages/ProductDetail'
+import ProducerDashboard from './pages/ProducerDashboard'
 import RequestPurchase from './pages/RequestPurchase'
 import ProducerBanner from './components/ProducerBanner'
 import Hero from './components/Hero'
@@ -192,6 +193,10 @@ function App() {
       <Route
         path="/solicitud/:id"
         element={<RequestPurchase productos={productos} />}
+      />
+      <Route
+        path="/productor"
+        element={<ProducerDashboard productos={productos} />}
       />
     </Routes>
   )
