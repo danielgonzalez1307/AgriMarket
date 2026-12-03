@@ -1261,3 +1261,175 @@ button {
   color: #555;
   line-height: 1.5;
 }
+
+/* SOLICITUDES RECIBIDAS (lista) */
+
+.solicitud-lista {
+  background: white;
+  border: 1px solid #6b7a72;
+  border-radius: 3px;
+  max-width: 1000px;
+}
+
+.solicitud-fila {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.3fr)
+    minmax(0, 1fr)
+    minmax(0, 1.1fr)
+    minmax(0, 1.4fr)
+    max-content;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #d7e2dc;
+  font-size: 13px;
+}
+
+.solicitud-fila:last-child {
+  border-bottom: none;
+}
+
+.solicitud-comprador {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.solicitud-avatar {
+  display: flex;
+  flex-shrink: 0;
+  color: #111;
+}
+
+.solicitud-comprador strong {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.solicitud-comprador small {
+  color: #6b7a72;
+  font-size: 11px;
+}
+
+.solicitud-lugar {
+  color: #6b7a72;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.solicitud-cantidad {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: #6b7a72;
+  font-size: 12px;
+}
+
+.solicitud-cantidad strong {
+  color: #171717;
+  font-size: 13px;
+}
+
+.solicitud-producto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.solicitud-producto img {
+  width: 42px;
+  height: 38px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.solicitud-producto strong {
+  display: block;
+  font-size: 12px;
+}
+
+.solicitud-producto span {
+  color: #6b7a72;
+  font-size: 12px;
+}
+
+.solicitud-botones {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.solicitud-botones button {
+  padding: 6px 12px;
+  border-radius: 3px;
+  border: 1px solid #075b42;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn-rechazar {
+  background: #eff8f4;
+  color: #075b42;
+}
+
+.btn-aceptar {
+  background: #075b42;
+  color: white;
+}
+
+.btn-rechazar:hover {
+  background: #dcebe3;
+}
+
+.btn-aceptar:hover {
+  background: #08734f;
+}
+
+.solicitud-estado {
+  justify-self: end;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.solicitud-estado.aceptada {
+  background: #dcffc0;
+  color: #287a3d;
+}
+
+.solicitud-estado.rechazada {
+  background: #fde2e2;
+  color: #a12a2a;
+}
+
+/* Pantallas medianas: la fila se parte en dos líneas */
+@media (max-width: 1150px) {
+  .solicitud-fila {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .solicitud-botones,
+  .solicitud-estado {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    justify-self: start;
+  }
+}
+
+/* Celulares: todo en una columna */
+@media (max-width: 600px) {
+  .solicitud-fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

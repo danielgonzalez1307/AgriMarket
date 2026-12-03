@@ -1,5 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
 import Products from './pages/Products'
@@ -74,12 +74,28 @@ function Home() {
     </div>
   )
 }
-
 function App() {
-  const [solicitudes, setSolicitudes] = useState([])
+  const [solicitudes, setSolicitudes] = useState(() => {
+    const guardadas = localStorage.getItem('solicitudes')
+    return guardadas ? JSON.parse(guardadas) : []
+  })
+
+  useEffect(() => {
+    localStorage.setItem('solicitudes', JSON.stringify(solicitudes))
+  }, [solicitudes])
 
   const crearSolicitud = (nuevaSolicitud) => {
     setSolicitudes(actuales => [...actuales, nuevaSolicitud])
+  }
+
+  const cambiarEstadoSolicitud = (id, nuevoEstado) => {
+    setSolicitudes(actuales =>
+      actuales.map(solicitud =>
+        solicitud.id === id
+          ? { ...solicitud, estado: nuevoEstado }
+          : solicitud
+      )
+    )
   }
 
   return (
@@ -105,6 +121,7 @@ function App() {
           <ProducerDashboard
             productos={productos}
             solicitudes={solicitudes}
+            onCambiarEstado={cambiarEstadoSolicitud}
           />
         }
       />
