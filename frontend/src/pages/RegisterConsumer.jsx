@@ -1,11 +1,14 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { useAuth } from '../context/authContext'
 
 function RegisterConsumer() {
     const { registrar } = useAuth()
     const navigate = useNavigate()
+    const location = useLocation()
+    // Si viene del login por una página protegida, vuelve a ella al terminar
+    const desde = location.state?.desde
 
     const [formulario, setFormulario] = useState({
         nombre: '',
@@ -19,27 +22,31 @@ function RegisterConsumer() {
 
     const actualizarCampo = (e) => {
         const { name, value } = e.target
-        setFormulario({ ...formulario, [name]: value })
+        setFormulario(actual => ({ ...actual, [name]: value }))
     }
 
     const enviar = (e) => {
         e.preventDefault()
 
         const resultado = registrar({
-        rol: 'consumidor',
-        nombre: formulario.nombre.trim(),
-        telefono: formulario.telefono.trim(),
-        direccion: formulario.direccion.trim(),
-        correo: formulario.correo,
-        contrasena: formulario.contrasena
+            rol: 'consumidor',
+            nombre: formulario.nombre.trim(),
+            telefono: formulario.telefono.trim(),
+            direccion: formulario.direccion.trim(),
+            correo: formulario.correo,
+            contrasena: formulario.contrasena
         })
 
         if (!resultado.ok) {
-        setError(resultado.error)
-        return
+            setError(resultado.error)
+            return
         }
 
-        navigate('/productos')
+        if (desde) {
+            navigate(desde.pathname, { replace: true, state: desde.state })
+        } else {
+            navigate('/productos')
+        }
     }
 
     return (
@@ -48,7 +55,7 @@ function RegisterConsumer() {
         texto="Crea tu cuenta para pedirle productos frescos directamente a los productores de tu región, sin intermediarios."
         >
         <h2>
-            <span>♟</span> Crear cuenta de consumidor
+            <span aria-hidden="true">♟</span> Crear cuenta de consumidor
         </h2>
 
         <form onSubmit={enviar}>
@@ -56,7 +63,7 @@ function RegisterConsumer() {
             <div className="auth-field">
                 <label htmlFor="nombre">Nombre completo</label>
                 <div className="auth-input">
-                <span>♟</span>
+                <span aria-hidden="true">♟</span>
                 <input
                     id="nombre"
                     name="nombre"
@@ -72,7 +79,7 @@ function RegisterConsumer() {
             <div className="auth-field">
                 <label htmlFor="telefono">Teléfono</label>
                 <div className="auth-input">
-                <span>✆</span>
+                <span aria-hidden="true">✆</span>
                 <input
                     id="telefono"
                     name="telefono"
@@ -89,7 +96,7 @@ function RegisterConsumer() {
             <div className="auth-field">
             <label htmlFor="direccion">Dirección de entrega</label>
             <div className="auth-input">
-                <span>⌖</span>
+                <span aria-hidden="true">⌖</span>
                 <input
                 id="direccion"
                 name="direccion"
@@ -106,7 +113,7 @@ function RegisterConsumer() {
             <div className="auth-field">
                 <label htmlFor="correo">Correo</label>
                 <div className="auth-input">
-                <span>✉</span>
+                <span aria-hidden="true">✉</span>
                 <input
                     id="correo"
                     name="correo"
@@ -122,7 +129,7 @@ function RegisterConsumer() {
             <div className="auth-field">
                 <label htmlFor="contrasena">Contraseña</label>
                 <div className="auth-input">
-                <span>🔒</span>
+                <span aria-hidden="true">🔒</span>
                 <input
                     id="contrasena"
                     name="contrasena"
@@ -158,7 +165,7 @@ function RegisterConsumer() {
         </form>
 
         <p className="auth-footer">
-            ¿Ya tienes cuenta? <Link to="/login">Ingresar</Link>
+            ¿Ya tienes cuenta? <Link to="/login" state={location.state}>Ingresar</Link>
         </p>
         </AuthLayout>
     )

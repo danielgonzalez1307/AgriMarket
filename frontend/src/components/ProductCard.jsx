@@ -1,37 +1,40 @@
-
 import { Link } from 'react-router-dom'
+import { formatearPrecio } from '../utils/formato'
 
-function ProductCard({ producto, agregarAlCarrito }) {
+function ProductCard({ producto }) {
+    const agotado = producto.disponibilidad <= 0
+
     return (
         <article className="product-card">
-        <Link to={`/producto/${producto.id}`}>
-            <img src={producto.imagen} alt={producto.nombre} />
-        </Link>
-
-        <div className="product-info">
             <Link
-            to={`/producto/${producto.id}`}
-            className="product-title-link"
+                to={`/producto/${producto.id}`}
+                className="product-card-imagen"
+                tabIndex={-1}
+                aria-hidden="true"
             >
-            <h3>{producto.nombre}</h3>
+                <img src={producto.imagen} alt="" />
             </Link>
 
-            <p>♟ {producto.finca}</p>
-            <p>⌖ {producto.ubicacion}</p>
+            <div className="product-info">
+                <Link to={`/producto/${producto.id}`} className="product-title-link">
+                    <h3>{producto.nombre}</h3>
+                </Link>
 
-            <div className="product-footer">
-            <strong>
-                $ {producto.precio} / {producto.unidad}
-            </strong>
+                <p><span aria-hidden="true">🏡 </span>{producto.finca}</p>
+                <p><span aria-hidden="true">📍 </span>{producto.ubicacion}</p>
 
-            <button
-                onClick={() => agregarAlCarrito()}
-                aria-label={`Agregar ${producto.nombre} al carrito`}
-            >
-                🛒
-            </button>
+                <div className="product-footer">
+                    <strong>
+                        {formatearPrecio(producto.precio)} / {producto.unidad}
+                    </strong>
+
+                    <span className={`product-stock ${agotado ? 'agotado' : ''}`}>
+                        {agotado
+                            ? 'Agotado'
+                            : `${producto.disponibilidad} ${producto.unidad} disp.`}
+                    </span>
+                </div>
             </div>
-        </div>
         </article>
     )
 }
