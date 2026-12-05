@@ -97,10 +97,35 @@ export function useMercado() {
             })
         }
 
+        // vistaPorConsumidor: false → el consumidor verá una notificación
         setSolicitudes(actuales =>
-            actuales.map(s => (mismoId(s.id, id) ? { ...s, estado: nuevoEstado } : s))
+            actuales.map(s =>
+                mismoId(s.id, id)
+                    ? {
+                        ...s,
+                        estado: nuevoEstado,
+                        respondidaEn: new Date().toISOString(),
+                        vistaPorConsumidor: false
+                    }
+                    : s
+            )
         )
         return { ok: true }
+    }
+
+    // El consumidor ya vio la respuesta: deja de notificarse.
+    // Si no hay nada que cambiar no toca el estado (evita renders en bucle).
+    const marcarSolicitudesVistas = (ids) => {
+        const porMarcar = solicitudes.some(
+            s => s.vistaPorConsumidor === false && ids.some(id => mismoId(id, s.id))
+        )
+        if (!porMarcar) return
+
+        setSolicitudes(actuales =>
+            actuales.map(s =>
+                ids.some(id => mismoId(id, s.id)) ? { ...s, vistaPorConsumidor: true } : s
+            )
+        )
     }
 
     return {
@@ -113,6 +138,7 @@ export function useMercado() {
         eliminarProducto,
         crearSolicitud,
         responderSolicitud,
+        marcarSolicitudesVistas,
         almacenamientoOk: productosOk && solicitudesOk
     }
 }

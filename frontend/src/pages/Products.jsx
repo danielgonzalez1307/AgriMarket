@@ -1,8 +1,8 @@
-import { useState } from 'react'
 import Header from '../components/Header'
 import ProductCard from '../components/ProductCard'
 import { categorias } from '../data/Categorias'
-import { formatearPrecio } from '../utils/formato'
+import { useParametrosUrl } from '../hooks/useParametrosUrl'
+import { formatearPrecio, normalizar } from '../utils/formato'
 
 const PASO_PRECIO = 500
 
@@ -14,20 +14,22 @@ function Products({ productos }) {
         Math.ceil(Math.max(0, ...productos.map(p => p.precio)) / PASO_PRECIO) * PASO_PRECIO
     )
 
-    // Estados de los filtros
-    const [busqueda, setBusqueda] = useState('')
-    const [categoria, setCategoria] = useState('Todas')
-    const [ubicacion, setUbicacion] = useState('Todas')
-    // null = sin límite (el usuario aún no ha movido el slider)
-    const [precioElegido, setPrecioElegido] = useState(null)
+    // Filtros en la URL (/productos?q=papa&categoria=Verduras&precio=5000):
+    // pulsar "Productos" en el menú vuelve a /productos y los limpia
+    const { obtener, fijar, limpiar } = useParametrosUrl()
+    const busqueda = obtener('q')
+    const categoria = obtener('categoria', 'Todas')
+    const ubicacion = obtener('ubicacion', 'Todas')
+    // Sin "precio" en la URL = sin límite (el usuario no ha movido el slider)
+    // (ojo: "0" es un límite válido, por eso no se usa `|| null`)
+    const precioUrl = obtener('precio')
+    const precioElegido = precioUrl === '' || Number.isNaN(Number(precioUrl)) ? null : Number(precioUrl)
     const precioMaximo = Math.min(precioElegido ?? precioTope, precioTope)
 
     const ubicaciones = [...new Set(productos.map(p => p.ubicacion))]
 
     const productosFiltrados = productos.filter(producto => {
-        const coincideNombre = producto.nombre
-            .toLowerCase()
-            .includes(busqueda.toLowerCase())
+        const coincideNombre = normalizar(producto.nombre).includes(normalizar(busqueda))
 
         const coincideCategoria =
             categoria === 'Todas' || producto.categoria === categoria
@@ -40,13 +42,6 @@ function Products({ productos }) {
         return coincideNombre && coincideCategoria && coincideUbicacion && coincidePrecio
     })
 
-    const limpiarFiltros = () => {
-        setBusqueda('')
-        setCategoria('Todas')
-        setUbicacion('Todas')
-        setPrecioElegido(null)
-    }
-
     return (
         <div className="app">
             <Header />
@@ -58,7 +53,7 @@ function Products({ productos }) {
                         aria-label="Buscar productos"
                         placeholder="¿Qué producto buscas?"
                         value={busqueda}
-                        onChange={e => setBusqueda(e.target.value)}
+                        onChange={e => fijar('q', e.target.value)}
                     />
                 </div>
 
@@ -71,7 +66,7 @@ function Products({ productos }) {
                             <select
                                 id="filtro-categoria"
                                 value={categoria}
-                                onChange={e => setCategoria(e.target.value)}
+                                onChange={e => fijar('categoria', e.target.value, 'Todas')}
                             >
                                 <option value="Todas">Todas</option>
                                 {categorias.map(c => (
@@ -87,7 +82,7 @@ function Products({ productos }) {
                             <select
                                 id="filtro-ubicacion"
                                 value={ubicacion}
-                                onChange={e => setUbicacion(e.target.value)}
+                                onChange={e => fijar('ubicacion', e.target.value, 'Todas')}
                             >
                                 <option value="Todas">Todas</option>
                                 {ubicaciones.map(lugar => (
@@ -108,7 +103,11 @@ function Products({ productos }) {
                                 max={precioTope}
                                 step={PASO_PRECIO}
                                 value={precioMaximo}
-                                onChange={e => setPrecioElegido(Number(e.target.value))}
+                                onChange={e => {
+                                    // en el tope = sin límite: se quita de la URL
+                                    const valor = Number(e.target.value)
+                                    fijar('precio', valor >= precioTope ? '' : String(valor))
+                                }}
                             />
 
                             <div className="price-value">
@@ -117,7 +116,7 @@ function Products({ productos }) {
                             </div>
                         </div>
 
-                        <button type="button" className="clear-filters" onClick={limpiarFiltros}>
+                        <button type="button" className="clear-filters" onClick={limpiar}>
                             Limpiar filtros
                         </button>
                     </aside>

@@ -12,6 +12,7 @@ import RegisterConsumer from './pages/RegisterConsumer'
 import Login from './pages/Login'
 
 import AvisoPagina from './components/AvisoPagina'
+import NotificacionesSolicitudes from './components/NotificacionesSolicitudes'
 import RutaProtegida from './components/RutaProtegida'
 import { useMercado } from './hooks/useMercado'
 
@@ -27,6 +28,11 @@ function App() {
                     que ya no uses.
                 </p>
             )}
+
+            <NotificacionesSolicitudes
+                solicitudes={mercado.solicitudes}
+                onDescartar={mercado.marcarSolicitudesVistas}
+            />
 
             <Routes>
                 <Route
@@ -64,6 +70,7 @@ function App() {
                             <MyRequests
                                 solicitudes={mercado.solicitudes}
                                 buscarProducto={mercado.buscarProducto}
+                                onMarcarVistas={mercado.marcarSolicitudesVistas}
                             />
                         </RutaProtegida>
                     }

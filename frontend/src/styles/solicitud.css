@@ -329,3 +329,20 @@
     align-items: flex-start;
   }
 }
+
+/* Respuestas que el consumidor ve por primera vez */
+.mi-solicitud.nueva {
+  background: #f3fbe9;
+}
+
+.etiqueta-nueva {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e8a33d;
+  color: white;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}

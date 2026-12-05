@@ -447,3 +447,148 @@ button {
   font-size: 14px;
   text-align: center;
 }
+
+/* =================================
+   BÚSQUEDA: barra de resultados
+================================= */
+
+.resultados-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 15px;
+}
+
+.featured .resultados-barra h2 {
+  margin-bottom: 0;
+}
+
+.ver-todos {
+  padding: 9px 16px;
+  border: 1px solid #075b42;
+  border-radius: 999px;
+  background: white;
+  color: #075b42;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.ver-todos:hover {
+  background: #075b42;
+  color: white;
+}
+
+/* =================================
+   NOTIFICACIONES del consumidor
+================================= */
+
+.notificaciones {
+  position: fixed;
+  top: 76px;
+  right: 16px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+}
+
+.notificacion {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 12px 14px 16px;
+  border-left: 5px solid #23864e;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  animation: notificacion-entrada 0.35s ease-out both;
+}
+
+.notificacion.rechazada {
+  border-left-color: #c0504d;
+}
+
+.notificacion-icono {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.notificacion-texto strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #075b42;
+  font-size: 15px;
+}
+
+.notificacion.rechazada .notificacion-texto strong {
+  color: #a12a2a;
+}
+
+.notificacion-texto p {
+  margin-bottom: 8px;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.notificacion-texto a {
+  color: #075b42;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.notificacion-cerrar {
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #777;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.notificacion-cerrar:hover {
+  background: #f0f0f0;
+  color: #222;
+}
+
+.notificacion-mas {
+  align-self: flex-end;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #075b42;
+  color: white;
+  font-size: 13px;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+@keyframes notificacion-entrada {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 750px) {
+  .notificaciones {
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notificacion {
+    animation: none;
+  }
+}

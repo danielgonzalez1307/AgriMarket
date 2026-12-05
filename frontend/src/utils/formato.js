@@ -16,3 +16,14 @@ export function nuevoId() {
 export function mismoId(a, b) {
     return String(a) === String(b)
 }
+
+// Texto para comparar en búsquedas: sin mayúsculas ni tildes,
+// así "lacteos" encuentra "Lácteos" y "FRESA" encuentra "Fresas".
+// NFD separa cada letra de su tilde; luego se borran las tildes (U+0300–U+036F)
+export function normalizar(texto) {
+    return String(texto)
+        .normalize('NFD')
+        .replace(/[̀-ͯ]/g, '')
+        .toLowerCase()
+        .trim()
+}

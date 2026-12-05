@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import { useAuth } from '../context/authContext'
@@ -12,8 +13,24 @@ function formatearFecha(iso) {
 }
 
 // Historial de solicitudes del consumidor conectado (lo garantiza <RutaProtegida>)
-function MyRequests({ solicitudes, buscarProducto }) {
+function MyRequests({ solicitudes, buscarProducto, onMarcarVistas }) {
     const { usuario } = useAuth()
+
+    // Respuestas que el consumidor aún no había visto. Se guardan al entrar
+    // para seguir resaltándolas mientras esté en la página, aunque ya
+    // queden marcadas como vistas
+    const [nuevas] = useState(
+        () =>
+            new Set(
+                solicitudes
+                    .filter(s => s.consumidorId === usuario.id && s.vistaPorConsumidor === false)
+                    .map(s => s.id)
+            )
+    )
+
+    useEffect(() => {
+        if (nuevas.size > 0) onMarcarVistas([...nuevas])
+    }, [nuevas, onMarcarVistas])
 
     // Las más recientes primero
     const misSolicitudes = solicitudes
@@ -38,7 +55,10 @@ function MyRequests({ solicitudes, buscarProducto }) {
                             const producto = buscarProducto(solicitud.productoId)
 
                             return (
-                                <li key={solicitud.id} className="mi-solicitud">
+                                <li
+                                    key={solicitud.id}
+                                    className={`mi-solicitud ${nuevas.has(solicitud.id) ? 'nueva' : ''}`}
+                                >
                                     {producto ? (
                                         <img src={producto.imagen} alt="" />
                                     ) : (
@@ -69,6 +89,9 @@ function MyRequests({ solicitudes, buscarProducto }) {
                                     </div>
 
                                     <span className={`solicitud-estado ${solicitud.estado.toLowerCase()}`}>
+                                        {nuevas.has(solicitud.id) && (
+                                            <span className="etiqueta-nueva">Nueva</span>
+                                        )}
                                         {solicitud.estado}
                                     </span>
                                 </li>
