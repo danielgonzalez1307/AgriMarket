@@ -180,6 +180,12 @@
   }
 }
 
+@media (max-width: 450px) {
+  .related-products .products-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* "Administrar en mi panel" usa la misma clase pero es un enlace */
 a.request-button {
   display: inline-block;

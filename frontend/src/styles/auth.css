@@ -188,6 +188,14 @@
   }
 }
 
+/* Casillas más fáciles de marcar */
+.auth-checks input,
+.auth-terms input {
+  width: 18px;
+  height: 18px;
+  accent-color: #08734f;
+}
+
 /* LOGIN */
 
 .auth-intro--ovalo img {
@@ -295,4 +303,29 @@
   font-size: 18px;
   font-weight: 700;
   color: #4285f4;
+}
+
+/* En celular el formulario es lo importante: la intro se compacta
+   para que el formulario aparezca sin tanto desplazamiento */
+@media (max-width: 600px) {
+  .auth-intro h1 {
+    margin-bottom: 10px;
+  }
+
+  .auth-intro p {
+    max-width: none;
+    margin-bottom: 16px;
+  }
+
+  .auth-intro img,
+  .auth-intro--ovalo img {
+    width: 100%;
+    max-width: 320px;
+    height: 120px;
+    border-radius: 60px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+  }
 }

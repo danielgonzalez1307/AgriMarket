@@ -129,37 +129,75 @@
 
 /* Adaptación a móviles */
 
-@media (max-width: 750px) {
-  .producer-content {
-    grid-template-columns: 150px minmax(0, 1fr);
+/* Tabla de productos → tarjetas en pantallas angostas.
+   Hijos de cada fila: 1 producto, 2 precio, 3 disponible, 4 estado, 5 acciones */
+@media (max-width: 900px) {
+  .producer-table-header {
+    display: none;
   }
 
-  .producer-main {
-    padding: 18px 12px;
-    overflow-x: auto;
+  .producer-table-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'producto estado'
+      'precio disponible'
+      'acciones acciones';
+    gap: 10px 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: white;
+    border: 1px solid #dce7e0;
+    border-radius: 6px;
   }
 
-  .producer-table {
-    min-width: 760px;
+  .producer-table-row > :nth-child(1) { grid-area: producto; }
+  .producer-table-row > :nth-child(2) { grid-area: precio; }
+  .producer-table-row > :nth-child(3) { grid-area: disponible; justify-self: end; }
+  .producer-table-row > :nth-child(4) { grid-area: estado; justify-self: end; align-self: start; }
+  .producer-table-row > :nth-child(5) { grid-area: acciones; }
+
+  .producer-table-row > :nth-child(3)::before {
+    content: 'Disponible: ';
+    color: #666;
+  }
+
+  .producer-actions button {
+    flex: 1;
+    padding: 9px 10px;
   }
 }
 
-@media (max-width: 480px) {
+/* Menú lateral → fila de pestañas arriba del contenido */
+@media (max-width: 750px) {
   .producer-content {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
   }
 
   .producer-sidebar {
     display: flex;
-    gap: 7px;
-    padding: 10px;
+    gap: 8px;
+    padding: 10px 12px;
     border-right: none;
+    border-bottom: 1px solid #b8c8bf;
     overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .sidebar-option {
-    min-width: 125px;
+    flex: 0 0 auto;
+    width: auto;
     margin: 0;
+    white-space: nowrap;
+  }
+
+  .sidebar-badge {
+    float: none;
+    margin-left: 6px;
+  }
+
+  .producer-main {
+    padding: 18px 12px;
   }
 }
 
