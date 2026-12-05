@@ -1,0 +1,51 @@
+/* =================================
+  RESPONSIVE
+================================= */
+
+@media (max-width: 1000px) {
+  .catalog-layout {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .catalog-results .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-container {
+    gap: 25px;
+  }
+}
+
+@media (max-width: 650px) {
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-search {
+    width: 100%;
+  }
+
+  .catalog-results .products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .detail-container {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-image {
+    height: 280px;
+  }
+
+  .detail-info h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 400px) {
+  .catalog-results .products-grid {
+    grid-template-columns: 1fr;
+  }
+}
