@@ -1,15 +1,19 @@
 // Unidades de venta disponibles al publicar un producto
 export const unidades = ['kg', 'lb', 'unidad', 'atado', 'litro']
 
-// Productos de ejemplo. No tienen productorId: no pertenecen a ninguna
-// cuenta, solo sirven para que el catálogo no arranque vacío.
+import { PRODUCTOR_DEMO } from './demo'
+
+// Productos de ejemplo, publicados por la cuenta demo de productor
+// (Finca La Esperanza). Entrando con esa cuenta se pueden editar, pausar,
+// eliminar y responder sus solicitudes como cualquier otro producto.
 export const productos = [
     {
         id: 1,
         nombre: 'Fresas frescas',
         categoria: 'Frutas',
-        finca: 'Finca La Esperanza',
-        ubicacion: 'Sibaté, Cundinamarca',
+        productorId: PRODUCTOR_DEMO.id,
+        finca: PRODUCTOR_DEMO.finca,
+        ubicacion: PRODUCTOR_DEMO.ubicacion,
         precio: 8000,
         unidad: 'kg',
         disponibilidad: 25,
@@ -25,8 +29,9 @@ export const productos = [
         id: 2,
         nombre: 'Lechuga',
         categoria: 'Verduras',
-        finca: 'Finca La Esperanza',
-        ubicacion: 'Sibaté, Cundinamarca',
+        productorId: PRODUCTOR_DEMO.id,
+        finca: PRODUCTOR_DEMO.finca,
+        ubicacion: PRODUCTOR_DEMO.ubicacion,
         precio: 3000,
         unidad: 'unidad',
         disponibilidad: 40,
@@ -41,8 +46,9 @@ export const productos = [
         id: 3,
         nombre: 'Queso campesino',
         categoria: 'Lácteos',
-        finca: 'Lácteos El Paraíso',
-        ubicacion: 'Sibaté, Cundinamarca',
+        productorId: PRODUCTOR_DEMO.id,
+        finca: PRODUCTOR_DEMO.finca,
+        ubicacion: PRODUCTOR_DEMO.ubicacion,
         precio: 12000,
         unidad: 'kg',
         disponibilidad: 15,
@@ -56,8 +62,9 @@ export const productos = [
         id: 4,
         nombre: 'Papa criolla',
         categoria: 'Verduras',
-        finca: 'Finca La Esperanza',
-        ubicacion: 'Sibaté, Cundinamarca',
+        productorId: PRODUCTOR_DEMO.id,
+        finca: PRODUCTOR_DEMO.finca,
+        ubicacion: PRODUCTOR_DEMO.ubicacion,
         precio: 4500,
         unidad: 'kg',
         disponibilidad: 50,
@@ -71,8 +78,9 @@ export const productos = [
         id: 5,
         nombre: 'Zanahoria',
         categoria: 'Verduras',
-        finca: 'Finca La Esperanza',
-        ubicacion: 'Sibaté, Cundinamarca',
+        productorId: PRODUCTOR_DEMO.id,
+        finca: PRODUCTOR_DEMO.finca,
+        ubicacion: PRODUCTOR_DEMO.ubicacion,
         precio: 2500,
         unidad: 'kg',
         disponibilidad: 35,
@@ -86,8 +94,9 @@ export const productos = [
         id: 6,
         nombre: 'Tomate',
         categoria: 'Verduras',
-        finca: 'Finca La Esperanza',
-        ubicacion: 'Sibaté, Cundinamarca',
+        productorId: PRODUCTOR_DEMO.id,
+        finca: PRODUCTOR_DEMO.finca,
+        ubicacion: PRODUCTOR_DEMO.ubicacion,
         precio: 3500,
         unidad: 'kg',
         disponibilidad: 30,

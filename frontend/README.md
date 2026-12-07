@@ -22,6 +22,20 @@ npm run test:run # pruebas una sola vez
 npm run build    # versión de producción en dist/
 ```
 
+## Cuentas de demostración
+
+Para probar sin registrarse, en **Iniciar sesión** está el recuadro *¿Solo quieres probar?*
+(o se pueden escribir los datos):
+
+| Cuenta | Correo | Contraseña |
+|---|---|---|
+| Productor — Finca La Esperanza (dueño de los 6 productos de ejemplo) | `productor@agrimarket.demo` | `demo123` |
+| Consumidora — Laura Gómez | `consumidor@agrimarket.demo` | `demo123` |
+
+Las cuentas demo viven en `src/data/demo.js` (no en localStorage), así que siempre existen.
+La primera vez también se cargan dos solicitudes de ejemplo entre ellas (una aceptada y otra
+pendiente). Las cuentas nuevas que se registren funcionan igual que siempre.
+
 ## Funcionalidades
 
 | Rol | Puede |
@@ -53,7 +67,7 @@ src/
 │   ├── formato.js       Precios, ids, texto sin tildes
 │   └── almacenamiento.js Lectura/escritura segura en localStorage
 ├── test/                Configuración y utilidades de las pruebas
-├── data/                Productos de ejemplo, categorías y unidades
+├── data/                Productos de ejemplo, cuentas demo, categorías y unidades
 └── styles/              CSS por sección (base, catálogo, detalle, productor, auth…)
 ```
 

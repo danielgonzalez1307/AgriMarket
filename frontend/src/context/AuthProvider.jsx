@@ -1,6 +1,7 @@
 import { AuthContext } from './authContext'
 import { useLocalStorage, useSessionStorage } from '../hooks/useLocalStorage'
 import { mismoId, nuevoId } from '../utils/formato'
+import { CUENTAS_DEMO } from '../data/demo'
 
 // OJO: prototipo sin backend. Las cuentas (con contraseña en texto plano)
 // viven en el localStorage del navegador; no usar con datos reales.
@@ -9,8 +10,15 @@ import { mismoId, nuevoId } from '../utils/formato'
 // una (sessionStorage): se puede tener al productor en una pestaña y al
 // consumidor en otra. Al cerrar la pestaña hay que volver a iniciar sesión.
 function AuthProvider({ children }) {
-    const [usuarios, setUsuarios] = useLocalStorage('usuarios', [])
+    const [usuariosGuardados, setUsuarios] = useLocalStorage('usuarios', [])
     const [sesionId, setSesionId] = useSessionStorage('sesionId', null)
+
+    // Las cuentas demo (data/demo.js) siempre existen; las registradas se
+    // guardan aparte en localStorage. Así un correo demo no se puede repetir.
+    const usuarios = [
+        ...CUENTAS_DEMO,
+        ...usuariosGuardados.filter(u => !CUENTAS_DEMO.some(d => d.correo === u.correo))
+    ]
 
     const usuario = usuarios.find(u => mismoId(u.id, sesionId)) || null
 

@@ -8,7 +8,7 @@ import { ESTADO_PRODUCTO } from '../utils/reglas'
 import { formatearPrecio, mismoId } from '../utils/formato'
 
 // Mismo dueño: por id de productor si el producto lo tiene;
-// los productos de ejemplo (sin productorId) se agrupan por finca
+// si alguno no lo tuviera (datos muy antiguos), se agrupan por finca
 function mismoProductor(a, b) {
     if (a.productorId || b.productorId) {
         return a.productorId === b.productorId

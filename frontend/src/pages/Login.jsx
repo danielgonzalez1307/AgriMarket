@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { useAuth } from '../context/authContext'
+import { CONSUMIDOR_DEMO, PRODUCTOR_DEMO } from '../data/demo'
 import { destinoTrasLogin } from '../utils/reglas'
 
 function Login() {
@@ -38,9 +39,20 @@ function Login() {
             return
         }
 
-        // Vuelve a la página que pidió el login solo si es de este rol
-        const destino = destinoTrasLogin(location.state, rol)
+        irTrasLogin(rol)
+    }
+
+    // Vuelve a la página que pidió el login solo si es de este rol
+    const irTrasLogin = (rolElegido) => {
+        const destino = destinoTrasLogin(location.state, rolElegido)
         navigate(destino.pathname, { replace: true, state: destino.state })
+    }
+
+    // Botones de "¿Solo quieres probar?": entran directo con la cuenta demo
+    const entrarComoDemo = (cuenta) => {
+        const resultado = iniciarSesion(cuenta.correo, cuenta.contrasena, cuenta.rol)
+        if (resultado.ok) irTrasLogin(cuenta.rol)
+        else setError(resultado.error)
     }
 
     return (
@@ -145,6 +157,27 @@ function Login() {
                 <span className="auth-google-g" aria-hidden="true">G</span>
                 Continuar con Google
             </button>
+
+            <section className="auth-demo" aria-labelledby="titulo-demo">
+                <h3 id="titulo-demo">¿Solo quieres probar?</h3>
+                <p>Entra con una cuenta de demostración, sin registrarte.</p>
+                <div className="auth-demo-botones">
+                    <button type="button" onClick={() => entrarComoDemo(PRODUCTOR_DEMO)}>
+                        <span aria-hidden="true">👨‍🌾</span>
+                        <strong>Productor demo</strong>
+                        <small>{PRODUCTOR_DEMO.finca}</small>
+                    </button>
+                    <button type="button" onClick={() => entrarComoDemo(CONSUMIDOR_DEMO)}>
+                        <span aria-hidden="true">🛒</span>
+                        <strong>Consumidor demo</strong>
+                        <small>{CONSUMIDOR_DEMO.nombre}</small>
+                    </button>
+                </div>
+                <small className="auth-demo-datos">
+                    También puedes escribir {PRODUCTOR_DEMO.correo} o {CONSUMIDOR_DEMO.correo},
+                    contraseña <code>{PRODUCTOR_DEMO.contrasena}</code>
+                </small>
+            </section>
 
             <p className="auth-footer">
                 ¿No tienes cuenta?{' '}

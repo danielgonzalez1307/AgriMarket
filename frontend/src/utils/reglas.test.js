@@ -5,6 +5,7 @@ import {
     MOTIVO_PRODUCTO_ELIMINADO,
     calcularPrecioTope,
     cancelarSolicitud,
+    completarDuenosEjemplo,
     contarPendientesDeProducto,
     destinoTrasLogin,
     eliminarProducto,
@@ -221,5 +222,25 @@ describe('destinoTrasLogin', () => {
     it('sin página previa va al inicio de su rol', () => {
         expect(destinoTrasLogin(null, 'consumidor').pathname).toBe('/productos')
         expect(destinoTrasLogin(undefined, 'otro').pathname).toBe('/')
+    })
+})
+
+describe('completarDuenosEjemplo', () => {
+    const ejemplo = [{ id: 1, productorId: 'demo-productor' }]
+
+    it('asigna el productor demo a productos y solicitudes de ejemplo sin dueño', () => {
+        const viejo = {
+            productos: [{ id: 1, nombre: 'Fresas' }, { id: 'nuevo', productorId: 'u9' }],
+            solicitudes: [{ id: 's1', productoId: 1, productorId: null }]
+        }
+        const resultado = completarDuenosEjemplo(viejo, ejemplo)
+        expect(resultado.productos[0].productorId).toBe('demo-productor')
+        expect(resultado.productos[1].productorId).toBe('u9') // no toca lo que tiene dueño
+        expect(resultado.solicitudes[0].productorId).toBe('demo-productor')
+    })
+
+    it('si no hay nada que completar devuelve el mismo mercado', () => {
+        const mercado = { productos: [{ id: 1, productorId: 'demo-productor' }], solicitudes: [] }
+        expect(completarDuenosEjemplo(mercado, ejemplo)).toBe(mercado)
     })
 })

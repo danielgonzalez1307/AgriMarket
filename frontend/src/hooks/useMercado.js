@@ -4,6 +4,7 @@ import { leer } from '../utils/almacenamiento'
 import { mismoId } from '../utils/formato'
 import * as reglas from '../utils/reglas'
 import { productos as productosEjemplo } from '../data/Productos'
+import { solicitudesEjemplo } from '../data/demo'
 
 // Productos y solicitudes se guardan JUNTOS en una sola clave ('mercado').
 // Así cada acción es una sola escritura: al aceptar una solicitud, el
@@ -19,22 +20,34 @@ function mercadoInicial() {
         productos:
             leer('productos', null) ??
             [...productosEjemplo, ...leer('productosPublicados', [])],
-        solicitudes: leer('solicitudes', [])
+        // Primera visita: solicitudes de ejemplo entre las cuentas demo
+        solicitudes: leer('solicitudes', null) ?? solicitudesEjemplo
     }
 }
 
 // Estado del mercado + acciones. Las reglas viven en utils/reglas.js;
 // este hook solo las aplica y guarda el resultado.
 export function useMercado() {
-    const [mercado, setMercadoGuardado, almacenamientoOk] = useLocalStorage(
+    const [mercadoGuardado, setMercadoGuardado, almacenamientoOk] = useLocalStorage(
         CLAVE,
         mercadoInicial
     )
 
+    // Si el navegador tenía datos de antes de las cuentas demo, los productos
+    // de ejemplo pasan a ser del productor demo (se guarda en la próxima acción)
+    const mercado = useMemo(
+        () => reglas.completarDuenosEjemplo(mercadoGuardado, productosEjemplo),
+        [mercadoGuardado]
+    )
+
     const guardarMercado = (siguiente) => {
+        const completar = (m) => reglas.completarDuenosEjemplo(m, productosEjemplo)
+        const valor =
+            typeof siguiente === 'function' ? m => siguiente(completar(m)) : completar(siguiente)
+
         // Solo si quedó guardado se borran las claves viejas (ya migradas);
         // si el navegador no tenía espacio, se conservan para no perder datos
-        if (setMercadoGuardado(siguiente)) {
+        if (setMercadoGuardado(valor)) {
             CLAVES_ANTERIORES.forEach(clave => globalThis.localStorage.removeItem(clave))
         }
     }

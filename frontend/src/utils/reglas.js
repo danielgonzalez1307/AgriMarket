@@ -88,6 +88,33 @@ export function eliminarProducto(mercado, productoId, ahora = new Date()) {
     }
 }
 
+// Datos guardados antes de existir las cuentas demo: los productos de ejemplo
+// no tenían dueño (ni sus solicitudes). Les asigna el de la versión actual de
+// productosEjemplo, sin tocar nada que ya tenga dueño. Si no hay nada que
+// completar devuelve el MISMO mercado.
+export function completarDuenosEjemplo(mercado, productosEjemplo) {
+    const duenoDe = (productoId) =>
+        productosEjemplo.find(p => mismoId(p.id, productoId))?.productorId
+
+    let cambio = false
+
+    const productos = mercado.productos.map(p => {
+        const dueno = p.productorId ? undefined : duenoDe(p.id)
+        if (!dueno) return p
+        cambio = true
+        return { ...p, productorId: dueno }
+    })
+
+    const solicitudes = mercado.solicitudes.map(s => {
+        const dueno = s.productorId ? undefined : duenoDe(s.productoId)
+        if (!dueno) return s
+        cambio = true
+        return { ...s, productorId: dueno }
+    })
+
+    return cambio ? { productos, solicitudes } : mercado
+}
+
 // ---------------------------------------------------------------------------
 // Solicitudes
 // ---------------------------------------------------------------------------
