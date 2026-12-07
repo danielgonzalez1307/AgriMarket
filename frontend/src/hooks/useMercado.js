@@ -2,143 +2,111 @@ import { useMemo } from 'react'
 import { useLocalStorage } from './useLocalStorage'
 import { leer } from '../utils/almacenamiento'
 import { mismoId } from '../utils/formato'
+import * as reglas from '../utils/reglas'
 import { productos as productosEjemplo } from '../data/Productos'
 
-export const ESTADO_PRODUCTO = { PUBLICADO: 'Publicado', PAUSADO: 'Pausado' }
-export const ESTADO_SOLICITUD = {
-    PENDIENTE: 'Pendiente',
-    ACEPTADA: 'Aceptada',
-    RECHAZADA: 'Rechazada'
-}
+// Productos y solicitudes se guardan JUNTOS en una sola clave ('mercado').
+// Así cada acción es una sola escritura: al aceptar una solicitud, el
+// descuento de inventario y el cambio de estado se guardan a la vez o no se
+// guarda ninguno (antes eran dos escrituras y podían quedar desparejas).
+const CLAVE = 'mercado'
 
-// Deja cada producto con la forma actual, aunque venga de una versión anterior
-// (precio como texto '8.000', sin estado, sin lista de imágenes…)
-function normalizarProducto(producto) {
+// Claves de versiones anteriores, que se migran la primera vez
+const CLAVES_ANTERIORES = ['productos', 'solicitudes', 'productosPublicados']
+
+function mercadoInicial() {
     return {
-        ...producto,
-        precio:
-            typeof producto.precio === 'string'
-                ? Number(producto.precio.replace(/\./g, ''))
-                : Number(producto.precio),
-        disponibilidad: Number(producto.disponibilidad) || 0,
-        estado: producto.estado ?? ESTADO_PRODUCTO.PUBLICADO,
-        imagenes: producto.imagenes?.length ? producto.imagenes : [producto.imagen]
+        productos:
+            leer('productos', null) ??
+            [...productosEjemplo, ...leer('productosPublicados', [])],
+        solicitudes: leer('solicitudes', [])
     }
 }
 
-// Primera carga: productos de ejemplo + los que se hubieran publicado con la
-// versión anterior, que los guardaba aparte en 'productosPublicados'
-function productosIniciales() {
-    return [...productosEjemplo, ...leer('productosPublicados', [])]
-}
-
-// Estado del mercado (productos y solicitudes) y sus reglas de negocio
+// Estado del mercado + acciones. Las reglas viven en utils/reglas.js;
+// este hook solo las aplica y guarda el resultado.
 export function useMercado() {
-    const [productosGuardados, setProductos, productosOk] = useLocalStorage(
-        'productos',
-        productosIniciales
+    const [mercado, setMercadoGuardado, almacenamientoOk] = useLocalStorage(
+        CLAVE,
+        mercadoInicial
     )
-    const [solicitudes, setSolicitudes, solicitudesOk] = useLocalStorage(
-        'solicitudes',
-        []
-    )
+
+    const guardarMercado = (siguiente) => {
+        // Solo si quedó guardado se borran las claves viejas (ya migradas);
+        // si el navegador no tenía espacio, se conservan para no perder datos
+        if (setMercadoGuardado(siguiente)) {
+            CLAVES_ANTERIORES.forEach(clave => globalThis.localStorage.removeItem(clave))
+        }
+    }
 
     const productos = useMemo(
-        () => productosGuardados.map(normalizarProducto),
-        [productosGuardados]
+        () => mercado.productos.map(reglas.normalizarProducto),
+        [mercado.productos]
     )
 
     // Lo que ve el público: los pausados no salen en el catálogo
     const productosVisibles = useMemo(
-        () => productos.filter(p => p.estado === ESTADO_PRODUCTO.PUBLICADO),
+        () => productos.filter(p => p.estado === reglas.ESTADO_PRODUCTO.PUBLICADO),
         [productos]
     )
 
     const buscarProducto = (id) => productos.find(p => mismoId(p.id, id))
 
     const publicarProducto = (producto) => {
-        setProductos(actuales => [...actuales, producto])
+        guardarMercado(m => ({ ...m, productos: [...m.productos, producto] }))
     }
 
     const actualizarProducto = (id, cambios) => {
-        setProductos(actuales =>
-            actuales.map(p => (mismoId(p.id, id) ? { ...p, ...cambios } : p))
-        )
+        guardarMercado(m => ({
+            ...m,
+            productos: m.productos.map(p => (mismoId(p.id, id) ? { ...p, ...cambios } : p))
+        }))
     }
 
+    // También rechaza sus solicitudes pendientes. Devuelve cuántas rechazó.
     const eliminarProducto = (id) => {
-        setProductos(actuales => actuales.filter(p => !mismoId(p.id, id)))
+        const { mercado: siguiente, rechazadas } = reglas.eliminarProducto(mercado, id)
+        guardarMercado(siguiente)
+        return rechazadas
     }
 
     const crearSolicitud = (solicitud) => {
-        setSolicitudes(actuales => [...actuales, solicitud])
+        guardarMercado(m => ({ ...m, solicitudes: [...m.solicitudes, solicitud] }))
     }
 
-    // Aceptar descuenta la cantidad del inventario; si ya no alcanza, no se acepta
+    // Devuelven { ok, error } para que la página muestre el mensaje
     const responderSolicitud = (id, nuevoEstado) => {
-        const solicitud = solicitudes.find(s => mismoId(s.id, id))
-        if (!solicitud || solicitud.estado !== ESTADO_SOLICITUD.PENDIENTE) {
-            return { ok: false, error: 'Esta solicitud ya fue respondida.' }
-        }
-
-        if (nuevoEstado === ESTADO_SOLICITUD.ACEPTADA) {
-            const producto = buscarProducto(solicitud.productoId)
-            if (!producto) {
-                return { ok: false, error: 'El producto de esta solicitud ya no existe.' }
-            }
-            if (solicitud.cantidad > producto.disponibilidad) {
-                return {
-                    ok: false,
-                    error: `No hay inventario suficiente: quedan ${producto.disponibilidad} ${producto.unidad}.`
-                }
-            }
-            actualizarProducto(producto.id, {
-                disponibilidad: producto.disponibilidad - solicitud.cantidad
-            })
-        }
-
-        // vistaPorConsumidor: false → el consumidor verá una notificación
-        setSolicitudes(actuales =>
-            actuales.map(s =>
-                mismoId(s.id, id)
-                    ? {
-                        ...s,
-                        estado: nuevoEstado,
-                        respondidaEn: new Date().toISOString(),
-                        vistaPorConsumidor: false
-                    }
-                    : s
-            )
-        )
-        return { ok: true }
+        const resultado = reglas.responderSolicitud(mercado, id, nuevoEstado)
+        if (resultado.ok) guardarMercado(resultado.mercado)
+        return { ok: resultado.ok, error: resultado.error }
     }
 
-    // El consumidor ya vio la respuesta: deja de notificarse.
-    // Si no hay nada que cambiar no toca el estado (evita renders en bucle).
-    const marcarSolicitudesVistas = (ids) => {
-        const porMarcar = solicitudes.some(
-            s => s.vistaPorConsumidor === false && ids.some(id => mismoId(id, s.id))
-        )
-        if (!porMarcar) return
+    const cancelarSolicitud = (id, consumidorId) => {
+        const resultado = reglas.cancelarSolicitud(mercado, id, consumidorId)
+        if (resultado.ok) guardarMercado(resultado.mercado)
+        return { ok: resultado.ok, error: resultado.error }
+    }
 
-        setSolicitudes(actuales =>
-            actuales.map(s =>
-                ids.some(id => mismoId(id, s.id)) ? { ...s, vistaPorConsumidor: true } : s
-            )
-        )
+    // Si no hay nada que marcar no guarda (evita escrituras y renders en bucle)
+    const marcarSolicitudesVistas = (ids) => {
+        const solicitudes = reglas.marcarVistas(mercado.solicitudes, ids)
+        if (solicitudes !== mercado.solicitudes) {
+            guardarMercado({ ...mercado, solicitudes })
+        }
     }
 
     return {
         productos,
         productosVisibles,
-        solicitudes,
+        solicitudes: mercado.solicitudes,
         buscarProducto,
         publicarProducto,
         actualizarProducto,
         eliminarProducto,
         crearSolicitud,
         responderSolicitud,
+        cancelarSolicitud,
         marcarSolicitudesVistas,
-        almacenamientoOk: productosOk && solicitudesOk
+        almacenamientoOk
     }
 }

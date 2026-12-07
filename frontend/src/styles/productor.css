@@ -564,3 +564,22 @@
 .publish-cancel:hover {
   background: #f1f5f3;
 }
+
+/* Datos del productor sobre "Mis productos" */
+.producer-perfil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: -14px 0 22px;
+  font-size: 14px;
+  color: #444;
+}
+
+.producer-perfil strong {
+  color: #075b42;
+}
+
+.solicitud-estado.cancelada {
+  background: #eee;
+  color: #666;
+}

@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/authContext'
-import { ESTADO_SOLICITUD } from '../hooks/useMercado'
+import { ESTADO_SOLICITUD, respuestasSinVer } from '../utils/reglas'
 
 const MAXIMO_VISIBLES = 3
 
@@ -16,9 +16,7 @@ function NotificacionesSolicitudes({ solicitudes, onDescartar }) {
         return null
     }
 
-    const nuevas = solicitudes.filter(
-        s => s.consumidorId === usuario.id && s.vistaPorConsumidor === false
-    )
+    const nuevas = respuestasSinVer(solicitudes, usuario.id)
     if (nuevas.length === 0) return null
 
     const visibles = nuevas.slice(0, MAXIMO_VISIBLES)
@@ -46,6 +44,7 @@ function NotificacionesSolicitudes({ solicitudes, onDescartar }) {
                                 {solicitud.finca} {aceptada ? 'aceptó' : 'rechazó'} tu pedido de{' '}
                                 {solicitud.cantidad} {solicitud.unidad} de {solicitud.productoNombre}.
                                 {aceptada && ' Pronto te contactará para coordinar la entrega.'}
+                                {!aceptada && solicitud.motivo && ` ${solicitud.motivo}`}
                             </p>
                             <Link to="/mis-solicitudes">Ver mis solicitudes</Link>
                         </div>

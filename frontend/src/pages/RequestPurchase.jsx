@@ -3,7 +3,7 @@ import { useParams, useLocation, Link } from 'react-router-dom'
 import Header from '../components/Header'
 import AvisoPagina from '../components/AvisoPagina'
 import { useAuth } from '../context/authContext'
-import { ESTADO_PRODUCTO, ESTADO_SOLICITUD } from '../hooks/useMercado'
+import { ESTADO_PRODUCTO, ESTADO_SOLICITUD } from '../utils/reglas'
 import { formatearPrecio, nuevoId } from '../utils/formato'
 
 // Solo se llega aquí con sesión de consumidor (lo garantiza <RutaProtegida>)

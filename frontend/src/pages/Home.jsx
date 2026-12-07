@@ -5,7 +5,7 @@ import ProductCard from '../components/ProductCard'
 import ProducerBanner from '../components/ProducerBanner'
 import { categorias } from '../data/Categorias'
 import { useParametrosUrl } from '../hooks/useParametrosUrl'
-import { normalizar } from '../utils/formato'
+import { filtrarProductos } from '../utils/reglas'
 
 function Home({ productos }) {
     // Búsqueda y categoría viven en la URL (/?q=fresa&categoria=Frutas):
@@ -14,13 +14,9 @@ function Home({ productos }) {
     const busqueda = obtener('q')
     const categoriaActiva = obtener('categoria', 'Todas')
 
-    const productosFiltrados = productos.filter((producto) => {
-        const coincideNombre = normalizar(producto.nombre).includes(normalizar(busqueda))
-
-        const coincideCategoria =
-            categoriaActiva === 'Todas' || producto.categoria === categoriaActiva
-
-        return coincideNombre && coincideCategoria
+    const productosFiltrados = filtrarProductos(productos, {
+        busqueda,
+        categoria: categoriaActiva
     })
 
     // "Resultados para «fresa» en Frutas"

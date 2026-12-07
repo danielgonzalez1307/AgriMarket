@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Header from '../components/Header'
 import { useAuth } from '../context/authContext'
 import { formatearPrecio } from '../utils/formato'
+import { ESTADO_SOLICITUD, respuestasSinVer } from '../utils/reglas'
 
 function formatearFecha(iso) {
     return new Date(iso).toLocaleDateString('es-CO', {
@@ -13,7 +14,7 @@ function formatearFecha(iso) {
 }
 
 // Historial de solicitudes del consumidor conectado (lo garantiza <RutaProtegida>)
-function MyRequests({ solicitudes, buscarProducto, onMarcarVistas }) {
+function MyRequests({ solicitudes, buscarProducto, onMarcarVistas, onCancelar }) {
     const { usuario } = useAuth()
 
     // Respuestas que el consumidor aún no había visto. Se guardan al entrar
@@ -21,16 +22,21 @@ function MyRequests({ solicitudes, buscarProducto, onMarcarVistas }) {
     // queden marcadas como vistas
     const [nuevas] = useState(
         () =>
-            new Set(
-                solicitudes
-                    .filter(s => s.consumidorId === usuario.id && s.vistaPorConsumidor === false)
-                    .map(s => s.id)
-            )
+            new Set(respuestasSinVer(solicitudes, usuario.id).map(s => s.id))
     )
 
     useEffect(() => {
         if (nuevas.size > 0) onMarcarVistas([...nuevas])
     }, [nuevas, onMarcarVistas])
+
+    const [error, setError] = useState('')
+
+    const cancelar = (solicitud) => {
+        const pregunta = `¿Cancelar tu solicitud de ${solicitud.cantidad} ${solicitud.unidad} de ${solicitud.productoNombre}?`
+        if (!window.confirm(pregunta)) return
+        const resultado = onCancelar(solicitud.id, usuario.id)
+        setError(resultado.ok ? '' : resultado.error)
+    }
 
     // Las más recientes primero
     const misSolicitudes = solicitudes
@@ -43,6 +49,8 @@ function MyRequests({ solicitudes, buscarProducto, onMarcarVistas }) {
 
             <main className="mis-solicitudes">
                 <h1>Mis solicitudes</h1>
+
+                {error && <p className="publish-error" role="alert">{error}</p>}
 
                 {misSolicitudes.length === 0 ? (
                     <p className="empty-message">
@@ -79,6 +87,9 @@ function MyRequests({ solicitudes, buscarProducto, onMarcarVistas }) {
                                         {solicitud.fecha && (
                                             <small>{formatearFecha(solicitud.fecha)}</small>
                                         )}
+                                        {solicitud.motivo && (
+                                            <small className="mi-solicitud-motivo">{solicitud.motivo}</small>
+                                        )}
                                     </div>
 
                                     <div className="mi-solicitud-cantidad">
@@ -88,12 +99,24 @@ function MyRequests({ solicitudes, buscarProducto, onMarcarVistas }) {
                                         <strong>{formatearPrecio(solicitud.total)}</strong>
                                     </div>
 
-                                    <span className={`solicitud-estado ${solicitud.estado.toLowerCase()}`}>
-                                        {nuevas.has(solicitud.id) && (
-                                            <span className="etiqueta-nueva">Nueva</span>
+                                    <div className="mi-solicitud-estado">
+                                        <span className={`solicitud-estado ${solicitud.estado.toLowerCase()}`}>
+                                            {nuevas.has(solicitud.id) && (
+                                                <span className="etiqueta-nueva">Nueva</span>
+                                            )}
+                                            {solicitud.estado}
+                                        </span>
+
+                                        {solicitud.estado === ESTADO_SOLICITUD.PENDIENTE && (
+                                            <button
+                                                type="button"
+                                                className="mi-solicitud-cancelar"
+                                                onClick={() => cancelar(solicitud)}
+                                            >
+                                                Cancelar
+                                            </button>
                                         )}
-                                        {solicitud.estado}
-                                    </span>
+                                    </div>
                                 </li>
                             )
                         })}

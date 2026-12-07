@@ -4,7 +4,7 @@ import Header from '../components/Header'
 import ProductCard from '../components/ProductCard'
 import AvisoPagina from '../components/AvisoPagina'
 import { useAuth } from '../context/authContext'
-import { ESTADO_PRODUCTO } from '../hooks/useMercado'
+import { ESTADO_PRODUCTO } from '../utils/reglas'
 import { formatearPrecio, mismoId } from '../utils/formato'
 
 // Mismo dueño: por id de productor si el producto lo tiene;

@@ -6,6 +6,8 @@ el productor acepta o rechaza.
 
 > **Prototipo sin backend.** Cuentas, productos y solicitudes se guardan en el
 > `localStorage` del navegador (las contraseñas, en texto plano). No usar con datos reales.
+>
+> Para empezar de cero: DevTools (F12) → Application → Local Storage → borrar.
 
 ## Cómo ejecutarlo
 
@@ -15,6 +17,8 @@ Requiere [Node.js](https://nodejs.org/) 20 o superior.
 npm install      # solo la primera vez
 npm run dev      # servidor de desarrollo en http://localhost:5173
 npm run lint     # revisar el código con ESLint
+npm test         # pruebas con Vitest (se repiten al guardar; q para salir)
+npm run test:run # pruebas una sola vez
 npm run build    # versión de producción en dist/
 ```
 
@@ -23,8 +27,13 @@ npm run build    # versión de producción en dist/
 | Rol | Puede |
 |---|---|
 | Visitante | Ver el catálogo, filtrar por categoría, ubicación y precio, y ver el detalle de cada producto |
-| Consumidor | Todo lo anterior + enviar solicitudes de compra y seguir su estado en **Mis solicitudes** |
-| Productor | Publicar, editar, pausar y eliminar sus productos; aceptar o rechazar solicitudes (aceptar descuenta el inventario) |
+| Consumidor | Todo lo anterior + enviar solicitudes de compra, seguir su estado en **Mis solicitudes**, cancelarlas mientras estén pendientes y recibir una notificación cuando el productor responde |
+| Productor | Publicar, editar, pausar y eliminar sus productos; aceptar o rechazar solicitudes (aceptar descuenta el inventario). Ve primero las solicitudes pendientes. Al eliminar un producto, sus solicitudes pendientes se rechazan automáticamente |
+
+- La búsqueda y los filtros viven en la URL (`/productos?q=papa&categoria=Verduras`):
+  se pueden compartir, y el botón **Inicio** / **Productos** los limpia.
+- La sesión es **por pestaña** (`sessionStorage`): se puede tener un productor en una
+  pestaña y un consumidor en otra. Los datos sí se comparten y se sincronizan entre pestañas.
 
 ## Estructura
 
@@ -36,9 +45,14 @@ src/
 ├── components/          Piezas reutilizables (Header, ProductCard, RutaProtegida, …)
 ├── context/             Sesión y cuentas de usuario (AuthProvider, useAuth)
 ├── hooks/
-│   ├── useMercado.js    Productos y solicitudes + reglas de negocio
-│   └── useLocalStorage.js
-├── utils/               Formato de precios, ids y acceso seguro a localStorage
+│   ├── useMercado.js    Estado del mercado: aplica las reglas y guarda el resultado
+│   ├── useLocalStorage.js  useLocalStorage / useSessionStorage (con sync entre pestañas)
+│   └── useParametrosUrl.js Filtros guardados en la URL
+├── utils/
+│   ├── reglas.js        Reglas de negocio como funciones puras (aceptar, cancelar, filtrar…)
+│   ├── formato.js       Precios, ids, texto sin tildes
+│   └── almacenamiento.js Lectura/escritura segura en localStorage
+├── test/                Configuración y utilidades de las pruebas
 ├── data/                Productos de ejemplo, categorías y unidades
 └── styles/              CSS por sección (base, catálogo, detalle, productor, auth…)
 ```
@@ -49,4 +63,8 @@ src/
 - Cada producto publicado guarda el `productorId` de la cuenta que lo creó; la propiedad
   se decide por ese id, nunca por el nombre de la finca.
 - Las páginas que requieren sesión se envuelven en `<RutaProtegida rol="…">`.
+- Productos y solicitudes se guardan juntos en una sola clave (`mercado`), así cada acción
+  es una sola escritura. Las claves antiguas (`productos`, `solicitudes`) se migran solas.
+- Las reglas de negocio van en `utils/reglas.js` (sin React ni localStorage) y se prueban
+  en `utils/reglas.test.js`. Las pruebas viven junto al archivo que prueban (`*.test.js`).
 - Sangría de 4 espacios en JS/JSX y 2 en CSS (ver `.editorconfig`).

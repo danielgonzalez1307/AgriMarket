@@ -346,3 +346,37 @@
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+
+/* Estado + botón "Cancelar" en Mis solicitudes */
+.mi-solicitud-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.mi-solicitud-cancelar {
+  padding: 5px 10px;
+  border: 1px solid #e6b3b3;
+  border-radius: 4px;
+  background: white;
+  color: #a12a2a;
+  font-size: 12px;
+}
+
+.mi-solicitud-cancelar:hover {
+  background: #fde2e2;
+}
+
+.mi-solicitud-info .mi-solicitud-motivo {
+  color: #a12a2a;
+}
+
+@media (max-width: 600px) {
+  .mi-solicitud-estado {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

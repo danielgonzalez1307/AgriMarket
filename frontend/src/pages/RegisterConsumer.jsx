@@ -2,13 +2,12 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { useAuth } from '../context/authContext'
+import { destinoTrasLogin } from '../utils/reglas'
 
 function RegisterConsumer() {
     const { registrar } = useAuth()
     const navigate = useNavigate()
     const location = useLocation()
-    // Si viene del login por una página protegida, vuelve a ella al terminar
-    const desde = location.state?.desde
 
     const [formulario, setFormulario] = useState({
         nombre: '',
@@ -42,11 +41,9 @@ function RegisterConsumer() {
             return
         }
 
-        if (desde) {
-            navigate(desde.pathname, { replace: true, state: desde.state })
-        } else {
-            navigate('/productos')
-        }
+        // Si venía de una página de consumidor (p. ej. una solicitud), vuelve a ella
+        const destino = destinoTrasLogin(location.state, 'consumidor')
+        navigate(destino.pathname, { replace: true, state: destino.state })
     }
 
     return (

@@ -29,11 +29,13 @@ function redimensionarImagen(archivo, anchoMaximo = 700) {
 // Sirve para publicar (sin productoInicial) y para editar (con productoInicial).
 // onGuardar recibe solo los datos del formulario; quien lo usa añade id,
 // finca, productorId, etc.
-function PublishProductForm({ productoInicial, onGuardar, onCancelar }) {
+// categoriaInicial: al publicar, la categoría con la que arranca el formulario
+// (el panel pasa la primera que el productor dijo cultivar al registrarse)
+function PublishProductForm({ productoInicial, categoriaInicial, onGuardar, onCancelar }) {
     const editando = Boolean(productoInicial)
 
     const [formulario, setFormulario] = useState(() => ({
-        categoria: productoInicial?.categoria ?? categorias[0].nombre,
+        categoria: productoInicial?.categoria ?? categoriaInicial ?? categorias[0].nombre,
         nombre: productoInicial?.nombre ?? '',
         unidad: productoInicial?.unidad ?? unidades[0],
         precio: productoInicial?.precio ?? '',

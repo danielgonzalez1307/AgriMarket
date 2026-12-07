@@ -3,7 +3,12 @@ import logoImg from '../assets/Categorias/logo.jpg'
 import Header from '../components/Header'
 import PublishProductForm from '../components/PublishProductForm'
 import { useAuth } from '../context/authContext'
-import { ESTADO_PRODUCTO, ESTADO_SOLICITUD } from '../hooks/useMercado'
+import {
+    ESTADO_PRODUCTO,
+    ESTADO_SOLICITUD,
+    contarPendientesDeProducto,
+    ordenarParaProductor
+} from '../utils/reglas'
 import { formatearPrecio, nuevoId } from '../utils/formato'
 
 const SECCIONES = [
@@ -25,8 +30,9 @@ function ProducerDashboard({ mercado }) {
         producto => producto.productorId === usuario.id
     )
 
-    const misSolicitudes = mercado.solicitudes.filter(
-        solicitud => solicitud.productorId === usuario.id
+    // Primero las pendientes, luego las más recientes
+    const misSolicitudes = ordenarParaProductor(
+        mercado.solicitudes.filter(solicitud => solicitud.productorId === usuario.id)
     )
     const pendientes = misSolicitudes.filter(
         s => s.estado === ESTADO_SOLICITUD.PENDIENTE
@@ -64,8 +70,15 @@ function ProducerDashboard({ mercado }) {
         })
     }
 
+    // Las solicitudes pendientes del producto se rechazan solas (y el
+    // consumidor recibe la notificación), así que se avisa antes de borrar
     const eliminar = (producto) => {
-        if (window.confirm(`¿Eliminar «${producto.nombre}»? Esta acción no se puede deshacer.`)) {
+        const n = contarPendientesDeProducto(mercado.solicitudes, producto.id)
+        const lineas = [`¿Eliminar «${producto.nombre}»? Esta acción no se puede deshacer.`]
+        if (n === 1) lineas.push('Tiene 1 solicitud pendiente que se rechazará automáticamente.')
+        if (n > 1) lineas.push(`Tiene ${n} solicitudes pendientes que se rechazarán automáticamente.`)
+
+        if (window.confirm(lineas.join('\n\n'))) {
             mercado.eliminarProducto(producto.id)
         }
     }
@@ -104,6 +117,14 @@ function ProducerDashboard({ mercado }) {
                                 <img src={logoImg} alt="" />
                                 Mis productos
                             </h2>
+
+                            <p className="producer-perfil">
+                                <strong>{usuario.finca}</strong>
+                                <span>📍 {usuario.ubicacion}</span>
+                                {usuario.cultiva?.length > 0 && (
+                                    <span>🌾 Cultiva: {usuario.cultiva.join(', ')}</span>
+                                )}
+                            </p>
 
                             <div className="producer-table">
                                 <div className="producer-table-header">
@@ -202,7 +223,11 @@ function ProducerDashboard({ mercado }) {
                     )}
 
                     {seccionActiva === 'publicar' && (
-                        <PublishProductForm key="nuevo" onGuardar={publicar} />
+                        <PublishProductForm
+                            key="nuevo"
+                            categoriaInicial={usuario.cultiva?.[0]}
+                            onGuardar={publicar}
+                        />
                     )}
 
                     {seccionActiva === 'editar' && productoEditando && (

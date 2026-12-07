@@ -2,17 +2,15 @@ import Header from '../components/Header'
 import ProductCard from '../components/ProductCard'
 import { categorias } from '../data/Categorias'
 import { useParametrosUrl } from '../hooks/useParametrosUrl'
-import { formatearPrecio, normalizar } from '../utils/formato'
+import { formatearPrecio } from '../utils/formato'
+import { calcularPrecioTope, filtrarProductos } from '../utils/reglas'
 
 const PASO_PRECIO = 500
 
 function Products({ productos }) {
     // El tope del filtro de precio sale del producto más caro, redondeado
     // hacia arriba al siguiente paso, para que ningún producto quede oculto
-    const precioTope = Math.max(
-        PASO_PRECIO,
-        Math.ceil(Math.max(0, ...productos.map(p => p.precio)) / PASO_PRECIO) * PASO_PRECIO
-    )
+    const precioTope = calcularPrecioTope(productos, PASO_PRECIO)
 
     // Filtros en la URL (/productos?q=papa&categoria=Verduras&precio=5000):
     // pulsar "Productos" en el menú vuelve a /productos y los limpia
@@ -28,18 +26,11 @@ function Products({ productos }) {
 
     const ubicaciones = [...new Set(productos.map(p => p.ubicacion))]
 
-    const productosFiltrados = productos.filter(producto => {
-        const coincideNombre = normalizar(producto.nombre).includes(normalizar(busqueda))
-
-        const coincideCategoria =
-            categoria === 'Todas' || producto.categoria === categoria
-
-        const coincideUbicacion =
-            ubicacion === 'Todas' || producto.ubicacion === ubicacion
-
-        const coincidePrecio = producto.precio <= precioMaximo
-
-        return coincideNombre && coincideCategoria && coincideUbicacion && coincidePrecio
+    const productosFiltrados = filtrarProductos(productos, {
+        busqueda,
+        categoria,
+        ubicacion,
+        precioMaximo
     })
 
     return (

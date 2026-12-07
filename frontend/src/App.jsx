@@ -71,6 +71,7 @@ function App() {
                                 solicitudes={mercado.solicitudes}
                                 buscarProducto={mercado.buscarProducto}
                                 onMarcarVistas={mercado.marcarSolicitudesVistas}
+                                onCancelar={mercado.cancelarSolicitud}
                             />
                         </RutaProtegida>
                     }

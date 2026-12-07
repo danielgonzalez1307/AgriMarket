@@ -2,8 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
 import { useAuth } from '../context/authContext'
-
-const INICIO_POR_ROL = { productor: '/productor', consumidor: '/productos' }
+import { destinoTrasLogin } from '../utils/reglas'
 
 function Login() {
     const { iniciarSesion } = useAuth()
@@ -11,8 +10,6 @@ function Login() {
     const location = useLocation()
 
     // <RutaProtegida> manda aquí con { desde, rol } para volver después de entrar
-    const desde = location.state?.desde
-
     const [rol, setRol] = useState(location.state?.rol ?? 'consumidor')
     const [correo, setCorreo] = useState('')
     const [contrasena, setContrasena] = useState('')
@@ -41,11 +38,9 @@ function Login() {
             return
         }
 
-        if (desde) {
-            navigate(desde.pathname, { replace: true, state: desde.state })
-        } else {
-            navigate(INICIO_POR_ROL[rol])
-        }
+        // Vuelve a la página que pidió el login solo si es de este rol
+        const destino = destinoTrasLogin(location.state, rol)
+        navigate(destino.pathname, { replace: true, state: destino.state })
     }
 
     return (

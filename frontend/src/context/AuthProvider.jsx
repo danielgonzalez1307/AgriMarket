@@ -1,12 +1,16 @@
 import { AuthContext } from './authContext'
-import { useLocalStorage } from '../hooks/useLocalStorage'
+import { useLocalStorage, useSessionStorage } from '../hooks/useLocalStorage'
 import { mismoId, nuevoId } from '../utils/formato'
 
 // OJO: prototipo sin backend. Las cuentas (con contraseña en texto plano)
 // viven en el localStorage del navegador; no usar con datos reales.
+//
+// Las cuentas se comparten entre pestañas, pero la sesión es propia de cada
+// una (sessionStorage): se puede tener al productor en una pestaña y al
+// consumidor en otra. Al cerrar la pestaña hay que volver a iniciar sesión.
 function AuthProvider({ children }) {
     const [usuarios, setUsuarios] = useLocalStorage('usuarios', [])
-    const [sesionId, setSesionId] = useLocalStorage('sesionId', null)
+    const [sesionId, setSesionId] = useSessionStorage('sesionId', null)
 
     const usuario = usuarios.find(u => mismoId(u.id, sesionId)) || null
 
