@@ -88,25 +88,40 @@ export function eliminarProducto(mercado, productoId, ahora = new Date()) {
     }
 }
 
-// Datos guardados antes de existir las cuentas demo: los productos de ejemplo
-// no tenían dueño (ni sus solicitudes). Les asigna el de la versión actual de
-// productosEjemplo, sin tocar nada que ya tenga dueño. Si no hay nada que
-// completar devuelve el MISMO mercado.
-export function completarDuenosEjemplo(mercado, productosEjemplo) {
-    const duenoDe = (productoId) =>
-        productosEjemplo.find(p => mismoId(p.id, productoId))?.productorId
+// Fotos que usaban los productos de ejemplo en versiones anteriores
+const FOTO_EJEMPLO_ANTERIOR = 'https://images.unsplash.com/'
+
+// Pone al día los productos de ejemplo guardados con una versión anterior:
+// - no tenían dueño (ni sus solicitudes): reciben el productor demo
+// - tenían las fotos de internet de antes: reciben las fotos actuales,
+//   salvo que el productor ya las hubiera cambiado
+// No toca productos publicados por otras cuentas. Si no hay nada que
+// actualizar devuelve el MISMO mercado.
+export function actualizarDatosEjemplo(mercado, productosEjemplo) {
+    const ejemploDe = (productoId) => productosEjemplo.find(p => mismoId(p.id, productoId))
 
     let cambio = false
 
     const productos = mercado.productos.map(p => {
-        const dueno = p.productorId ? undefined : duenoDe(p.id)
-        if (!dueno) return p
+        const ejemplo = ejemploDe(p.id)
+        if (!ejemplo) return p
+
+        const cambios = {}
+        if (!p.productorId && ejemplo.productorId) {
+            cambios.productorId = ejemplo.productorId
+        }
+        if (String(p.imagen ?? '').startsWith(FOTO_EJEMPLO_ANTERIOR)) {
+            cambios.imagen = ejemplo.imagen
+            cambios.imagenes = ejemplo.imagenes
+        }
+        if (Object.keys(cambios).length === 0) return p
+
         cambio = true
-        return { ...p, productorId: dueno }
+        return { ...p, ...cambios }
     })
 
     const solicitudes = mercado.solicitudes.map(s => {
-        const dueno = s.productorId ? undefined : duenoDe(s.productoId)
+        const dueno = s.productorId ? undefined : ejemploDe(s.productoId)?.productorId
         if (!dueno) return s
         cambio = true
         return { ...s, productorId: dueno }

@@ -5,7 +5,7 @@ import {
     MOTIVO_PRODUCTO_ELIMINADO,
     calcularPrecioTope,
     cancelarSolicitud,
-    completarDuenosEjemplo,
+    actualizarDatosEjemplo,
     contarPendientesDeProducto,
     destinoTrasLogin,
     eliminarProducto,
@@ -225,7 +225,7 @@ describe('destinoTrasLogin', () => {
     })
 })
 
-describe('completarDuenosEjemplo', () => {
+describe('actualizarDatosEjemplo', () => {
     const ejemplo = [{ id: 1, productorId: 'demo-productor' }]
 
     it('asigna el productor demo a productos y solicitudes de ejemplo sin dueño', () => {
@@ -233,14 +233,34 @@ describe('completarDuenosEjemplo', () => {
             productos: [{ id: 1, nombre: 'Fresas' }, { id: 'nuevo', productorId: 'u9' }],
             solicitudes: [{ id: 's1', productoId: 1, productorId: null }]
         }
-        const resultado = completarDuenosEjemplo(viejo, ejemplo)
+        const resultado = actualizarDatosEjemplo(viejo, ejemplo)
         expect(resultado.productos[0].productorId).toBe('demo-productor')
         expect(resultado.productos[1].productorId).toBe('u9') // no toca lo que tiene dueño
         expect(resultado.solicitudes[0].productorId).toBe('demo-productor')
     })
 
+    it('cambia las fotos de internet de antes por las nuevas', () => {
+        const ejemploConFotos = [{ id: 1, productorId: 'demo-productor', imagen: '/productos/fresas-1.webp', imagenes: ['/productos/fresas-1.webp', '/productos/fresas-2.webp'] }]
+        const viejo = {
+            productos: [{ id: 1, productorId: 'demo-productor', imagen: 'https://images.unsplash.com/foto?w=700', imagenes: ['https://images.unsplash.com/foto?w=700'] }],
+            solicitudes: []
+        }
+        const resultado = actualizarDatosEjemplo(viejo, ejemploConFotos)
+        expect(resultado.productos[0].imagen).toBe('/productos/fresas-1.webp')
+        expect(resultado.productos[0].imagenes).toHaveLength(2)
+    })
+
+    it('respeta la foto si el productor ya la había cambiado', () => {
+        const ejemploConFotos = [{ id: 1, productorId: 'demo-productor', imagen: '/productos/fresas-1.webp', imagenes: [] }]
+        const mercado = {
+            productos: [{ id: 1, productorId: 'demo-productor', imagen: 'data:image/jpeg;base64,abc', imagenes: ['data:image/jpeg;base64,abc'] }],
+            solicitudes: []
+        }
+        expect(actualizarDatosEjemplo(mercado, ejemploConFotos)).toBe(mercado)
+    })
+
     it('si no hay nada que completar devuelve el mismo mercado', () => {
         const mercado = { productos: [{ id: 1, productorId: 'demo-productor' }], solicitudes: [] }
-        expect(completarDuenosEjemplo(mercado, ejemplo)).toBe(mercado)
+        expect(actualizarDatosEjemplo(mercado, ejemplo)).toBe(mercado)
     })
 })

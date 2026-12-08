@@ -33,15 +33,16 @@ export function useMercado() {
         mercadoInicial
     )
 
-    // Si el navegador tenía datos de antes de las cuentas demo, los productos
-    // de ejemplo pasan a ser del productor demo (se guarda en la próxima acción)
+    // Si el navegador tenía datos de una versión anterior, los productos de
+    // ejemplo se ponen al día: dueño demo y fotos nuevas (se guarda en la
+    // próxima acción)
     const mercado = useMemo(
-        () => reglas.completarDuenosEjemplo(mercadoGuardado, productosEjemplo),
+        () => reglas.actualizarDatosEjemplo(mercadoGuardado, productosEjemplo),
         [mercadoGuardado]
     )
 
     const guardarMercado = (siguiente) => {
-        const completar = (m) => reglas.completarDuenosEjemplo(m, productosEjemplo)
+        const completar = (m) => reglas.actualizarDatosEjemplo(m, productosEjemplo)
         const valor =
             typeof siguiente === 'function' ? m => siguiente(completar(m)) : completar(siguiente)
 
