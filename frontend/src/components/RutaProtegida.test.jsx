@@ -1,3 +1,5 @@
+// Pruebas con el patrón AAA (Arrange → Act → Assert).
+// En pruebas de pantalla, "Act" es mostrar la página (render) o interactuar.
 import { screen } from '@testing-library/react'
 import { Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
@@ -22,19 +24,37 @@ function rutas() {
 
 describe('RutaProtegida', () => {
     it('sin sesión manda al login', () => {
-        renderConApp(rutas(), { ruta: '/productor' })
+        // Arrange
+        const usuario = null
+
+        // Act
+        renderConApp(rutas(), { ruta: '/productor', usuario })
+
+        // Assert
         expect(screen.getByText('Pantalla de login')).toBeInTheDocument()
         expect(screen.getByTestId('ruta')).toHaveTextContent('/login')
     })
 
-    it('con otro rol muestra "Acceso restringido"', () => {
-        renderConApp(rutas(), { ruta: '/productor', usuario: consumidor })
+    it('con otro rol muestra "Acceso restringido" en vez de la página', () => {
+        // Arrange
+        const usuario = consumidor
+
+        // Act
+        renderConApp(rutas(), { ruta: '/productor', usuario })
+
+        // Assert
         expect(screen.getByText('Acceso restringido')).toBeInTheDocument()
         expect(screen.queryByText('Panel del productor')).not.toBeInTheDocument()
     })
 
     it('con el rol correcto muestra la página', () => {
-        renderConApp(rutas(), { ruta: '/productor', usuario: productor })
+        // Arrange
+        const usuario = productor
+
+        // Act
+        renderConApp(rutas(), { ruta: '/productor', usuario })
+
+        // Assert
         expect(screen.getByText('Panel del productor')).toBeInTheDocument()
     })
 })

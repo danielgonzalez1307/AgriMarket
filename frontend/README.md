@@ -19,6 +19,7 @@ npm run dev      # servidor de desarrollo en http://localhost:5173
 npm run lint     # revisar el código con ESLint
 npm test         # pruebas con Vitest (se repiten al guardar; q para salir)
 npm run test:run # pruebas una sola vez
+npm run coverage # pruebas + cobertura (tabla en la terminal y coverage/index.html)
 npm run build    # versión de producción en dist/
 ```
 
@@ -70,6 +71,32 @@ src/
 ├── data/                Productos de ejemplo, cuentas demo, categorías y unidades
 └── styles/              CSS por sección (base, catálogo, detalle, productor, auth…)
 ```
+
+## Pruebas
+
+Vitest + jsdom + Testing Library (`@testing-library/react`, `user-event`, `jest-dom`)
+y cobertura con `@vitest/coverage-v8`. Todas siguen el patrón **AAA**, marcado con
+comentarios en cada prueba:
+
+```js
+it('aceptar descuenta la cantidad del inventario', () => {
+    // Arrange: preparar los datos
+    const mercado = crearMercado()
+
+    // Act: ejecutar lo que se prueba
+    const resultado = responderSolicitud(mercado, 's1', ACEPTADA)
+
+    // Assert: comprobar el resultado
+    expect(buscar(resultado.mercado.productos, 'p1').disponibilidad).toBe(7)
+})
+```
+
+| Tipo | Archivos |
+|---|---|
+| Unitarias (reglas y utilidades) | `utils/*.test.js` |
+| Hooks y contexto | `hooks/useLocalStorage.test.js`, `context/AuthProvider.test.jsx` |
+| Componentes | `components/*.test.jsx`, `pages/*.test.jsx` |
+| Integración (la app completa) | `App.test.jsx` |
 
 ## Convenciones
 
