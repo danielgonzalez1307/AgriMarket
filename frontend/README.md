@@ -28,7 +28,11 @@ npm run build    # versión de producción en dist/
 ## Despliegue en Vercel
 
 - **Root Directory:** `frontend` (el proyecto no está en la raíz del repositorio).
-- Vercel detecta Vite solo: build `npm run build`, carpeta de salida `dist`.
+- `vercel.json` define el build como `npm run test:run && npm run build`: primero corren
+  todas las pruebas y solo si pasan se construye y se publica. Si una falla, el despliegue
+  se cancela y la página sigue mostrando la versión anterior. Las pruebas se ven en
+  vercel.com → el despliegue → **Build Logs**. Carpeta de salida: `dist`.
+- Para publicar cambios desde la terminal: `npx vercel deploy --prod` (dentro de `frontend`).
 - `vercel.json` redirige todas las rutas a `index.html`, para que recargar la página en
   `/productos`, `/productor`, etc. no dé error 404 (las rutas las maneja React Router).
 
@@ -106,6 +110,9 @@ it('aceptar descuenta la cantidad del inventario', () => {
 | Hooks y contexto | `hooks/useLocalStorage.test.js`, `context/AuthProvider.test.jsx` |
 | Componentes | `components/*.test.jsx`, `pages/*.test.jsx` |
 | Integración (la app completa) | `App.test.jsx` |
+
+**Integración continua:** `.github/workflows/pruebas.yml` (en la raíz del repositorio)
+corre lint, pruebas con cobertura y build en GitHub Actions en cada push y pull request.
 
 ## Convenciones
 

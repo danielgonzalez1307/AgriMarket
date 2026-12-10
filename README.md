@@ -1,5 +1,9 @@
 # 🌱 AgriMarket
 
+[![Pruebas](https://github.com/danielgonzalez1307/AgriMarket/actions/workflows/pruebas.yml/badge.svg)](https://github.com/danielgonzalez1307/AgriMarket/actions/workflows/pruebas.yml)
+
+**Ver en línea:** https://agrimarket-xi-two.vercel.app
+
 Mercado en línea que conecta a **productores del campo** con **consumidores**, sin
 intermediarios. Los productores publican sus productos y los consumidores les envían
 solicitudes de compra, que el productor acepta o rechaza.
@@ -47,6 +51,13 @@ npm run test:run                  # correr todas las pruebas
 npx vitest run --reporter=verbose # ver cada prueba por nombre
 npm run coverage                  # cobertura (tabla + reporte en coverage/index.html)
 ```
+
+Las pruebas también corren solas:
+- **En GitHub** (GitHub Actions), en cada push y en cada pull request: el resultado
+  aparece como ✅ / ❌ junto a cada commit y en la pestaña **Actions**, donde además se
+  puede descargar el reporte de cobertura.
+- **En Vercel**, antes de cada despliegue: si alguna prueba falla, no se publica la
+  versión nueva.
 
 ## Más información
 
