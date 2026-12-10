@@ -22,7 +22,7 @@ function RegisterProducer() {
 
     const actualizarCampo = (e) => {
         const { name, value } = e.target
-        setFormulario({ ...formulario, [name]: value })
+        setFormulario(actual => ({ ...actual, [name]: value }))
     }
 
     const alternarCategoria = (nombre) => {
@@ -37,19 +37,19 @@ function RegisterProducer() {
         e.preventDefault()
 
         const resultado = registrar({
-        rol: 'productor',
-        nombre: formulario.nombre.trim(),
-        finca: formulario.finca.trim(),
-        ubicacion: formulario.ubicacion.trim(),
-        telefono: formulario.telefono.trim(),
-        correo: formulario.correo,
-        contrasena: formulario.contrasena,
-        cultiva
+            rol: 'productor',
+            nombre: formulario.nombre.trim(),
+            finca: formulario.finca.trim(),
+            ubicacion: formulario.ubicacion.trim(),
+            telefono: formulario.telefono.trim(),
+            correo: formulario.correo,
+            contrasena: formulario.contrasena,
+            cultiva
         })
 
         if (!resultado.ok) {
-        setError(resultado.error)
-        return
+            setError(resultado.error)
+            return
         }
 
         navigate('/productor')
@@ -61,7 +61,7 @@ function RegisterProducer() {
         texto="Aquí podrás vender tus productos de forma sencilla y segura, tú te encargas del producto y AgriMarket de conectarte con los clientes."
         >
         <h2>
-            <span>♟</span> Crear cuenta de productor
+            <span aria-hidden="true">♟</span> Crear cuenta de productor
         </h2>
 
         <form onSubmit={enviar}>
@@ -69,7 +69,7 @@ function RegisterProducer() {
             <div className="auth-field">
                 <label htmlFor="nombre">Nombre completo</label>
                 <div className="auth-input">
-                <span>♟</span>
+                <span aria-hidden="true">♟</span>
                 <input
                     id="nombre"
                     name="nombre"
@@ -85,7 +85,7 @@ function RegisterProducer() {
             <div className="auth-field">
                 <label htmlFor="finca">Nombre de la finca</label>
                 <div className="auth-input">
-                <span>⌂</span>
+                <span aria-hidden="true">⌂</span>
                 <input
                     id="finca"
                     name="finca"
@@ -103,7 +103,7 @@ function RegisterProducer() {
             <div className="auth-field">
                 <label htmlFor="ubicacion">Ubicación (Municipio / vereda)</label>
                 <div className="auth-input">
-                <span>⌖</span>
+                <span aria-hidden="true">⌖</span>
                 <input
                     id="ubicacion"
                     name="ubicacion"
@@ -119,7 +119,7 @@ function RegisterProducer() {
             <div className="auth-field">
                 <label htmlFor="telefono">Teléfono</label>
                 <div className="auth-input">
-                <span>✆</span>
+                <span aria-hidden="true">✆</span>
                 <input
                     id="telefono"
                     name="telefono"
@@ -137,7 +137,7 @@ function RegisterProducer() {
             <div className="auth-field">
                 <label htmlFor="correo">Correo</label>
                 <div className="auth-input">
-                <span>✉</span>
+                <span aria-hidden="true">✉</span>
                 <input
                     id="correo"
                     name="correo"
@@ -153,7 +153,7 @@ function RegisterProducer() {
             <div className="auth-field">
                 <label htmlFor="contrasena">Contraseña</label>
                 <div className="auth-input">
-                <span>🔒</span>
+                <span aria-hidden="true">🔒</span>
                 <input
                     id="contrasena"
                     name="contrasena"

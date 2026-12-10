@@ -1,0 +1,382 @@
+/* =================================
+   SOLICITUD DE COMPRA
+================================= */
+
+.request-page {
+  min-height: calc(100vh - 65px);
+  background: #f0f8f4;
+  padding: 18px 3% 40px;
+}
+
+.request-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr);
+  gap: 25px;
+  max-width: 1250px;
+  margin: 15px auto;
+  align-items: start;
+}
+
+.request-form-card,
+.request-summary {
+  background: white;
+  padding: 25px;
+  border-radius: 5px;
+}
+
+.request-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.request-logo {
+  font-size: 25px;
+}
+
+.request-heading h1 {
+  font-size: 23px;
+  margin-bottom: 8px;
+  color: #171717;
+}
+
+.request-heading p {
+  color: #666;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+}
+
+.form-field label span {
+  font-weight: normal;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #888;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 14px;
+  background: white;
+  color: #333;
+}
+
+.form-field input {
+  min-height: 43px;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid #b5e7c0;
+  border-color: #075b42;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.request-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.send-request-button,
+.cancel-request-button {
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.send-request-button {
+  border: none;
+  background: #075b42;
+  color: white;
+}
+
+.send-request-button:hover {
+  background: #064832;
+}
+
+.cancel-request-button {
+  border: 1px solid #075b42;
+  color: #075b42;
+  background: white;
+}
+
+.request-summary h2 {
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+.summary-product {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.summary-product img {
+  width: 130px;
+  height: 115px;
+  object-fit: cover;
+}
+
+.summary-product h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.summary-product p {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 7px;
+}
+
+.summary-line,
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.summary-line strong {
+  text-align: right;
+}
+
+.summary-total {
+  background: #dcffc0;
+  color: #075b42;
+  padding: 10px;
+  font-size: 15px;
+}
+
+.request-success {
+  max-width: 650px;
+  margin: 70px auto;
+  padding: 35px;
+  background: white;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.request-success h1 {
+  color: #075b42;
+  margin-bottom: 15px;
+}
+
+.request-success p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.request-success a {
+  color: #075b42;
+}
+
+@media (max-width: 750px) {
+  .request-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 450px) {
+  .request-form-card,
+  .request-summary {
+    padding: 17px;
+  }
+
+  .summary-product img {
+    width: 100px;
+    height: 95px;
+  }
+
+  .request-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.form-error {
+  color: #a12a2a;
+  font-size: 13px;
+}
+
+.send-request-button:disabled {
+  background: #9aa9a1;
+  cursor: not-allowed;
+}
+
+/* =================================
+   MIS SOLICITUDES (consumidor)
+================================= */
+
+.mis-solicitudes {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 30px 4%;
+}
+
+.mis-solicitudes h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.mis-solicitudes .empty-message a {
+  color: #075b42;
+}
+
+.mis-solicitudes-lista {
+  list-style: none;
+  border: 1px solid #d7e2dc;
+  border-radius: 6px;
+}
+
+.mi-solicitud {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e5ece8;
+}
+
+.mi-solicitud:last-child {
+  border-bottom: none;
+}
+
+.mi-solicitud img,
+.mi-solicitud-sin-foto {
+  width: 60px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.mi-solicitud-sin-foto {
+  display: grid;
+  place-items: center;
+  background: #e9f5e9;
+  font-size: 24px;
+}
+
+.mi-solicitud-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mi-solicitud-info a {
+  color: #222;
+}
+
+.mi-solicitud-info span,
+.mi-solicitud-info small {
+  color: #666;
+  font-size: 13px;
+}
+
+.mi-solicitud-cantidad {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  font-size: 13px;
+}
+
+.mi-solicitud-cantidad strong {
+  color: #075b42;
+}
+
+@media (max-width: 600px) {
+  .mi-solicitud {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+
+  .mi-solicitud-cantidad {
+    align-items: flex-start;
+  }
+}
+
+/* Respuestas que el consumidor ve por primera vez */
+.mi-solicitud.nueva {
+  background: #f3fbe9;
+}
+
+.etiqueta-nueva {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e8a33d;
+  color: white;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Estado + botón "Cancelar" en Mis solicitudes */
+.mi-solicitud-estado {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.mi-solicitud-cancelar {
+  padding: 5px 10px;
+  border: 1px solid #e6b3b3;
+  border-radius: 4px;
+  background: white;
+  color: #a12a2a;
+  font-size: 12px;
+}
+
+.mi-solicitud-cancelar:hover {
+  background: #fde2e2;
+}
+
+.mi-solicitud-info .mi-solicitud-motivo {
+  color: #a12a2a;
+}
+
+@media (max-width: 600px) {
+  .mi-solicitud-estado {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
