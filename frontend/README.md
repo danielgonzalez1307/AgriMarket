@@ -11,7 +11,9 @@ el productor acepta o rechaza.
 
 ## Cómo ejecutarlo
 
-Requiere [Node.js](https://nodejs.org/) 20 o superior.
+Requiere [Node.js](https://nodejs.org/) **22 o superior** (en concreto 22.22+, 24.15+ o 26+;
+lo más fácil es instalar la versión LTS más reciente). Las herramientas de pruebas
+(Vitest y jsdom) no funcionan con Node 20. Para ver tu versión: `node -v`.
 
 ```bash
 npm install      # solo la primera vez
@@ -22,6 +24,13 @@ npm run test:run # pruebas una sola vez
 npm run coverage # pruebas + cobertura (tabla en la terminal y coverage/index.html)
 npm run build    # versión de producción en dist/
 ```
+
+## Despliegue en Vercel
+
+- **Root Directory:** `frontend` (el proyecto no está en la raíz del repositorio).
+- Vercel detecta Vite solo: build `npm run build`, carpeta de salida `dist`.
+- `vercel.json` redirige todas las rutas a `index.html`, para que recargar la página en
+  `/productos`, `/productor`, etc. no dé error 404 (las rutas las maneja React Router).
 
 ## Cuentas de demostración
 
