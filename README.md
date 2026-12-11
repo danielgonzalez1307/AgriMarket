@@ -42,8 +42,9 @@ npm run dev      # abre http://localhost:5173
 
 ## Pruebas
 
-131 pruebas con Vitest y Testing Library, escritas con el patrón **AAA**
-(Arrange · Act · Assert), y cobertura de código cercana al **91%**.
+136 pruebas con Vitest y Testing Library, escritas con el patrón **AAA**
+(Arrange · Act · Assert), y cobertura de código cercana al **91%**. Se exige un
+**mínimo de 85%** de cobertura: si baja, las pruebas fallan.
 
 ```bash
 cd frontend

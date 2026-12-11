@@ -16,6 +16,14 @@ export default defineConfig({
       reporter: ['text', 'html'],
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/**/*.test.{js,jsx}', 'src/test/**', 'src/main.jsx'],
+      // Mínimo exigido: si la cobertura baja de aquí, `npm run coverage` falla
+      // (y GitHub Actions marca ❌). Así nadie agrega código sin pruebas.
+      thresholds: {
+        lines: 85,
+        statements: 85,
+        functions: 85,
+        branches: 85,
+      },
     },
   },
 })

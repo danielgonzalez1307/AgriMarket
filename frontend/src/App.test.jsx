@@ -9,6 +9,7 @@ import { describe, expect, it, vi } from 'vitest'
 import App from './App'
 import AuthProvider from './context/AuthProvider'
 import { CONSUMIDOR_DEMO, PRODUCTOR_DEMO } from './data/demo'
+import { productos as productosEjemplo } from './data/Productos'
 import { RutaActual } from './test/utilidades'
 
 // Abre la app en `ruta`, con la sesión de `usuario` (o sin sesión)
@@ -435,5 +436,83 @@ describe('Navegación general', () => {
 
         // Assert
         expect(screen.getByText('Página no encontrada')).toBeInTheDocument()
+    })
+})
+
+// ---------------------------------------------------------------------------
+describe('Casos especiales', () => {
+    // Guarda un mercado a la medida antes de abrir la app
+    function guardarMercado({ productos = productosEjemplo, solicitudes = [] } = {}) {
+        localStorage.setItem('mercado', JSON.stringify({ productos, solicitudes }))
+    }
+    const conTomateAgotado = () =>
+        productosEjemplo.map(p => (p.nombre === 'Tomate' ? { ...p, disponibilidad: 0 } : p))
+    const solicitudDeFresasEliminadas = {
+        id: 'vieja', productoId: 1, productoNombre: 'Fresas frescas', finca: PRODUCTOR_DEMO.finca,
+        productorId: PRODUCTOR_DEMO.id, consumidorId: CONSUMIDOR_DEMO.id, nombre: CONSUMIDOR_DEMO.nombre,
+        telefono: '1', direccion: 'Calle 1', cantidad: 2, unidad: 'kg', total: 16000,
+        estado: 'Rechazada', motivo: 'El productor retiró este producto.', vistaPorConsumidor: true
+    }
+    const sinFresas = () => productosEjemplo.filter(p => p.id !== 1)
+
+    it('un producto agotado se marca como "Agotado" en el catálogo', () => {
+        // Arrange
+        guardarMercado({ productos: conTomateAgotado() })
+
+        // Act
+        abrirApp('/productos')
+
+        // Assert
+        const tarjeta = screen.getByRole('link', { name: 'Tomate' }).closest('article')
+        expect(within(tarjeta).getByText('Agotado')).toBeInTheDocument()
+    })
+
+    it('en el detalle de un producto agotado no se puede solicitar', () => {
+        // Arrange
+        guardarMercado({ productos: conTomateAgotado() })
+
+        // Act
+        abrirApp('/producto/6')
+
+        // Assert
+        expect(screen.getByRole('button', { name: 'Producto agotado' })).toBeDisabled()
+    })
+
+    it('el consumidor ve el motivo de una solicitud cuyo producto se eliminó', () => {
+        // Arrange
+        guardarMercado({ productos: sinFresas(), solicitudes: [solicitudDeFresasEliminadas] })
+
+        // Act
+        abrirApp('/mis-solicitudes', CONSUMIDOR_DEMO)
+
+        // Assert
+        expect(screen.getByText('El productor retiró este producto.')).toBeInTheDocument()
+        expect(screen.queryByRole('link', { name: 'Fresas frescas' })).not.toBeInTheDocument()
+    })
+
+    it('el productor ve "Producto eliminado" en una solicitud de un producto que ya no existe', async () => {
+        // Arrange
+        guardarMercado({ productos: sinFresas(), solicitudes: [solicitudDeFresasEliminadas] })
+        abrirApp('/productor', PRODUCTOR_DEMO)
+
+        // Act
+        await userEvent.click(screen.getByRole('button', { name: /Solicitudes recibidas/ }))
+
+        // Assert
+        expect(screen.getByText('Producto eliminado')).toBeInTheDocument()
+    })
+
+    it('si el navegador se queda sin espacio, avisa que los cambios no se guardaron', async () => {
+        // Arrange
+        abrirApp('/productor', PRODUCTOR_DEMO)
+        vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+            throw new DOMException('lleno', 'QuotaExceededError')
+        })
+
+        // Act
+        await userEvent.click(within(filaDe('Tomate')).getByRole('button', { name: 'Pausar' }))
+
+        // Assert
+        expect(screen.getByRole('alert')).toHaveTextContent('El navegador se quedó sin espacio')
     })
 })

@@ -111,6 +111,9 @@ it('aceptar descuenta la cantidad del inventario', () => {
 | Componentes | `components/*.test.jsx`, `pages/*.test.jsx` |
 | Integración (la app completa) | `App.test.jsx` |
 
+**Cobertura mínima:** `vite.config.js` exige 85% de líneas, instrucciones, funciones y
+ramas. Si la cobertura baja de ahí, `npm run coverage` falla (y GitHub Actions marca ❌).
+
 **Integración continua:** `.github/workflows/pruebas.yml` (en la raíz del repositorio)
 corre lint, pruebas con cobertura y build en GitHub Actions en cada push y pull request.
 
